@@ -47,12 +47,15 @@ jobs:
             **/.git*/**
 
       - name: npm install + restart via cPanel API
+        env:
+          CPANEL_USERNAME: ${{ secrets.CPANEL_USERNAME }}
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
         run: |
           set -euo pipefail
           CPANEL_API="https://harmonicdesign237.com:2083/execute/NodejsApp"
           APP_NAME="app_name=public_html%2Fmetco237.com"
           call_cpanel() {
-            response=$(curl -k -sS --fail-with-body -X POST -u "${{ secrets.CPANEL_USERNAME }}:${{ secrets.CPANEL_PASSWORD }}" "$CPANEL_API/$1" --data "$APP_NAME")
+            response=$(curl -k -sS --fail-with-body -X POST -H "Authorization: cpanel $CPANEL_USERNAME:$CPANEL_API_TOKEN" "$CPANEL_API/$1" --data "$APP_NAME")
             echo "$1: $response"
             echo "$response" | grep -q '"status":1' || { echo "::error::cPanel $1 a echoue"; exit 1; }
           }
