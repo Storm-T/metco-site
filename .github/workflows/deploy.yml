@@ -32,7 +32,7 @@ jobs:
           cp -r public .next/standalone/public
           cp -r .next/static .next/standalone/.next/static
           mkdir -p .next/standalone/tmp
-          touch .next/standalone/tmp/restart.txt
+          echo "$GITHUB_SHA $(date -u +%Y-%m-%dT%H:%M:%SZ)" > .next/standalone/tmp/restart.txt
 
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -48,11 +48,13 @@ jobs:
 
       - name: npm install + restart via cPanel API
         run: |
-          curl -k -s -X POST \
-            -u "${{ secrets.CPANEL_USERNAME }}:${{ secrets.CPANEL_PASSWORD }}" \
-            "https://harmonicdesign237.com:2083/execute/NodejsApp/npm_install" \
-            --data "app_name=public_html%2Fmetco237.com"
-          curl -k -s -X POST \
-            -u "${{ secrets.CPANEL_USERNAME }}:${{ secrets.CPANEL_PASSWORD }}" \
-            "https://harmonicdesign237.com:2083/execute/NodejsApp/restart_app" \
-            --data "app_name=public_html%2Fmetco237.com"
+          set -euo pipefail
+          CPANEL_API="https://harmonicdesign237.com:2083/execute/NodejsApp"
+          APP_NAME="app_name=public_html%2Fmetco237.com"
+          call_cpanel() {
+            response=$(curl -k -sS --fail-with-body -X POST -u "${{ secrets.CPANEL_USERNAME }}:${{ secrets.CPANEL_PASSWORD }}" "$CPANEL_API/$1" --data "$APP_NAME")
+            echo "$1: $response"
+            echo "$response" | grep -q '"status":1' || { echo "::error::cPanel $1 a echoue"; exit 1; }
+          }
+          call_cpanel npm_install
+          call_cpanel restart_app
