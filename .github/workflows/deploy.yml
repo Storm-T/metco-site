@@ -55,8 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_HOST" -e "set ssl:verify-certificate no; rm -r -f \"$FTP_REMOTE_DIR/.next/server/route-cache\"; bye"
-          echo "Cache de routes purge."
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_HOST" -e "set ssl:verify-certificate no; rm -r -f \"$FTP_REMOTE_DIR/.next/server/route-cache\"; bye" 2>&1 || echo "Aucun cache de routes a purger (ou purge impossible) : la verification ci-dessous tranchera."
 
       - name: Verifier que le site sert bien le nouveau build
         run: |
