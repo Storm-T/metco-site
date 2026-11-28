@@ -46,6 +46,18 @@ jobs:
             **/.git*
             **/.git*/**
 
+      - name: Purger le cache de routes Next sur le serveur
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_HOST" -e "set ssl:verify-certificate no; rm -r -f \"$FTP_REMOTE_DIR/.next/server/route-cache\"; bye"
+          echo "Cache de routes purge."
+
       - name: Verifier que le site sert bien le nouveau build
         run: |
           set -euo pipefail
