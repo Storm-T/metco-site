@@ -5,7 +5,7 @@ import { organisation, pageMetadata, siteUrl } from '@/lib/seo'
 export const metadata = pageMetadata({
   title: 'Contact — METCO à Douala',
   description:
-    'Échangeons sur votre projet métallique. METCO est basée à PK 11, Douala : +237 699 632 236 ou contact@metco237.com.',
+    'Échangeons sur votre projet métallique. METCO est basée à PK 11, Douala : +237 698 158 692 ou contact@metco237.com.',
   path: '/contact',
 })
 

@@ -79,7 +79,7 @@ export const faqs = [
   },
   {
     question: 'Comment demander un devis à METCO ?',
-    answer: 'Contactez-nous par téléphone au +237 699 632 236, par email à contact@metco237.com, ou via le formulaire de notre site. Nous vous répondons sous 24h.',
+    answer: 'Contactez-nous par téléphone au +237 698 158 692, par email à contact@metco237.com, ou via le formulaire de notre site. Nous vous répondons sous 24h.',
   },
 ]
 

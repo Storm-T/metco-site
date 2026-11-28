@@ -117,9 +117,12 @@ export default function SiteHeader({ activePage }: { activePage: PageKey }) {
               <a className="flex items-center gap-2 transition-colors hover:text-[#34a5c7]" href="mailto:contact@metco237.com">
                 <Mail size={14} aria-hidden="true" /> contact@metco237.com
               </a>
-              <a className="hidden items-center gap-2 transition-colors hover:text-[#34a5c7] sm:flex" href="tel:+237699632236">
-                <Phone size={14} aria-hidden="true" /> +237 699 632 236
-              </a>
+              <span className="hidden items-center gap-2 sm:flex">
+                <Phone size={14} aria-hidden="true" />
+                <a className="transition-colors hover:text-[#34a5c7]" href="tel:+237698158692">+237 698 158 692</a>
+                <span aria-hidden="true" className="text-white/40">/</span>
+                <a className="transition-colors hover:text-[#34a5c7]" href="tel:+237676634160">+237 676 634 160</a>
+              </span>
             </div>
             <div className="flex items-center gap-4 text-white/85">
               <span className="hidden items-center gap-2 sm:flex"><Clock size={14} aria-hidden="true" /> 8:30am - 5:30pm</span>

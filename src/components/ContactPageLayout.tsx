@@ -14,27 +14,27 @@ const socialLinks = [
 
 type ContactMethod = {
   label: string
-  value: string
-  href?: string
+  values: { value: string; href?: string }[]
   Icon: LucideIcon
 }
 
 const contactMethods: ContactMethod[] = [
   {
     label: 'Une question ?',
-    value: '+237 699 632 236',
-    href: 'tel:+237699632236',
+    values: [
+      { value: '+237 698 158 692', href: 'tel:+237698158692' },
+      { value: '+237 676 634 160', href: 'tel:+237676634160' },
+    ],
     Icon: Phone,
   },
   {
     label: 'Email',
-    value: 'contact@metco237.com',
-    href: 'mailto:contact@metco237.com',
+    values: [{ value: 'contact@metco237.com', href: 'mailto:contact@metco237.com' }],
     Icon: Mail,
   },
   {
     label: 'Localisation',
-    value: 'PK11, Douala',
+    values: [{ value: 'PK11, Douala' }],
     Icon: MapPin,
   },
 ]
@@ -89,12 +89,14 @@ export default function ContactPageLayout() {
 
           <div className="contact-card__info grid grid-cols-1 gap-2 bg-[#011a23] px-5 py-4 text-white sm:col-start-2 sm:row-start-2 lg:col-span-2 lg:col-start-2 lg:row-start-2 lg:grid-cols-[224px_285px_184px] lg:items-center lg:gap-[17px] lg:py-0 lg:pl-[25px] lg:pr-[23px]">
             {contactMethods.map((method) => {
-              const value = method.href ? (
-                <a href={method.href} className="contact-method__value">
-                  {method.value}
-                </a>
-              ) : (
-                <p className="contact-method__value">{method.value}</p>
+              const value = method.values.map((entry) =>
+                entry.href ? (
+                  <a key={entry.value} href={entry.href} className="contact-method__value block">
+                    {entry.value}
+                  </a>
+                ) : (
+                  <p key={entry.value} className="contact-method__value">{entry.value}</p>
+                ),
               )
 
               return (

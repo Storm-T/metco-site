@@ -29,7 +29,7 @@ const socials = [
 ]
 
 const contacts = [
-  { Icon: Phone, label: 'Téléphone', lines: ['+237 699 632 236', '+237 699 632 236'] },
+  { Icon: Phone, label: 'Téléphone', lines: ['+237 698 158 692', '+237 676 634 160'] },
   { Icon: Globe, label: 'Web', lines: ['metco237.com', 'contact@metco237.com'] },
   { Icon: MapPin, label: 'Adresse', lines: ['PK 11, Douala', 'Cameroun'] },
 ]

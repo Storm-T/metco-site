@@ -50,7 +50,7 @@ export default function About() {
                 </div>
                 <div>
                   <p className="text-[12px] font-bold uppercase text-[#011a23] sm:text-[13px]">CONTACTS</p>
-                  <a href="tel:+237699632236" className="text-[16px] font-bold text-[#056c8f] sm:text-[17px]">+237 699 632 236</a>
+                  <a href="tel:+237698158692" className="text-[16px] font-bold text-[#056c8f] sm:text-[17px]">+237 698 158 692</a>
                 </div>
               </div>
             </div>

@@ -10,7 +10,7 @@ export const defaultOgImage = '/assets/og-metco.jpg'
 
 export const organisation = {
   name: 'METCO — Métallic Constructions',
-  phone: '+237699632236',
+  phone: '+237698158692',
   email: 'contact@metco237.com',
   street: 'PK 11',
   city: 'Douala',
