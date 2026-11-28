@@ -46,18 +46,18 @@ jobs:
             **/.git*
             **/.git*/**
 
-      - name: npm install + restart via cPanel API
-        env:
-          CPANEL_USERNAME: ${{ secrets.CPANEL_USERNAME }}
-          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
+      - name: Verifier que le site sert bien le nouveau build
         run: |
           set -euo pipefail
-          CPANEL_API="https://harmonicdesign237.com:2083/execute/NodejsApp"
-          APP_NAME="app_name=public_html%2Fmetco237.com"
-          call_cpanel() {
-            response=$(curl -k -sS --fail-with-body -X POST -H "Authorization: cpanel $CPANEL_USERNAME:$CPANEL_API_TOKEN" "$CPANEL_API/$1" --data "$APP_NAME")
-            echo "$1: $response"
-            echo "$response" | grep -q '"status":1' || { echo "::error::cPanel $1 a echoue"; exit 1; }
-          }
-          call_cpanel npm_install
-          call_cpanel restart_app
+          url="${{ secrets.SITE_URL }}"
+          for attempt in 1 2 3 4 5 6; do
+            sleep 15
+            html=$(curl -sS "$url/?deploy-check=$GITHUB_SHA" || true)
+            css=$(printf "%s" "$html" | grep -o "_next/static/chunks/[A-Za-z0-9_.-]*\.css" | head -1 || true)
+            if [ -z "$css" ]; then echo "tentative $attempt : aucune feuille de style referencee"; continue; fi
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "$url/$css")
+            echo "tentative $attempt : $css -> $code"
+            if [ "$code" = "200" ]; then echo "Le site sert le nouveau build."; exit 0; fi
+          done
+          echo "::error::Le CSS reference par la page est introuvable : l application n a pas redemarre sur le nouveau build."
+          exit 1
