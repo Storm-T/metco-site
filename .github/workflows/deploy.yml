@@ -48,7 +48,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: .next/standalone/
           server-dir: ${{ secrets.FTP_REMOTE_DIR }}
-          state-name: deploy-state-v2
+          state-name: deploy-state-v3
           exclude: |
             **/.git*
             **/.git*/**
