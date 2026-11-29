@@ -30,11 +30,13 @@ jobs:
       - name: Prepare standalone bundle
         run: |
           cp -r public .next/standalone/public
+          rm -rf .next/standalone/.next/static
           cp -r .next/static .next/standalone/.next/static
-          echo "--- CSS files in standalone bundle ---"
-          find .next/standalone/.next/static -name '*.css' -type f
-          CSS_COUNT=$(find .next/standalone/.next/static -name '*.css' -type f | wc -l)
-          if [ "$CSS_COUNT" -eq 0 ]; then echo "ERROR: No CSS files in standalone bundle!" && exit 1; fi
+          echo "--- Static files in standalone bundle ---"
+          find .next/standalone/.next/static -type f | head -20
+          CSS_FILE=$(find .next/standalone/.next/static -name '*.css' -type f | head -1)
+          echo "CSS file: $CSS_FILE"
+          if [ -z "$CSS_FILE" ]; then echo "ERROR: No CSS files!" && exit 1; fi
           mkdir -p .next/standalone/tmp
           echo "$GITHUB_SHA $(date -u +%Y-%m-%dT%H:%M:%SZ)" > .next/standalone/tmp/restart.txt
 
@@ -50,6 +52,22 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
+
+      - name: Upload CSS via curl (fallback)
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+        run: |
+          for css in .next/standalone/.next/static/chunks/*.css; do
+            fname=$(basename "$css")
+            echo "Uploading CSS: $fname"
+            curl -sSf --ftp-ssl --insecure --ftp-create-dirs \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" \
+              -T "$css" \
+              "ftp://$FTP_HOST/${FTP_REMOTE_DIR}.next/static/chunks/$fname"
+          done
 
       - name: Redemarrer Passenger
         env:
