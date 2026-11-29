@@ -31,6 +31,10 @@ jobs:
         run: |
           cp -r public .next/standalone/public
           cp -r .next/static .next/standalone/.next/static
+          echo "--- CSS files in standalone bundle ---"
+          find .next/standalone/.next/static -name '*.css' -type f
+          CSS_COUNT=$(find .next/standalone/.next/static -name '*.css' -type f | wc -l)
+          if [ "$CSS_COUNT" -eq 0 ]; then echo "ERROR: No CSS files in standalone bundle!" && exit 1; fi
           mkdir -p .next/standalone/tmp
           echo "$GITHUB_SHA $(date -u +%Y-%m-%dT%H:%M:%SZ)" > .next/standalone/tmp/restart.txt
 
@@ -42,6 +46,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: .next/standalone/
           server-dir: ${{ secrets.FTP_REMOTE_DIR }}
+          state-name: deploy-state-v2
           exclude: |
             **/.git*
             **/.git*/**
