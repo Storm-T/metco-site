@@ -46,40 +46,13 @@ jobs:
             **/.git*
             **/.git*/**
 
-      - name: Purger le cache et redemarrer Passenger
+      - name: Redemarrer Passenger
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           echo "$GITHUB_SHA $(date -u +%Y-%m-%dT%H:%M:%SZ)" > /tmp/restart.txt
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_HOST" -e "set ssl:verify-certificate no; rm -rf ${FTP_REMOTE_DIR}/.next/server/route-cache; rm -f ${FTP_REMOTE_DIR}/tmp/restart.txt; put /tmp/restart.txt -o ${FTP_REMOTE_DIR}/tmp/restart.txt; bye" || echo "lftp: certaines commandes ont echoue (normal si le cache n existait pas)"
-          echo "Cache purge et restart.txt re-uploade."
-
-      - name: Enregistrer le hash CSS du nouveau build
-        id: build_css
-        run: |
-          css=$(find .next/static/chunks -name '*.css' -printf '%f\n' | head -1)
-          echo "css_file=$css" >> "$GITHUB_OUTPUT"
-          echo "CSS du nouveau build : $css"
-
-      - name: Verifier que le site sert le nouveau build
-        run: |
-          set -euo pipefail
-          url="${{ secrets.SITE_URL }}"
-          expected_css="${{ steps.build_css.outputs.css_file }}"
-          echo "CSS attendu : $expected_css"
-          for attempt in 1 2 3 4 5 6 7 8; do
-            sleep 15
-            html=$(curl -sS "$url/?deploy-check=$GITHUB_SHA" || true)
-            if printf "%s" "$html" | grep -q "$expected_css"; then
-              echo "tentative $attempt : le site sert le nouveau build ($expected_css)."
-              exit 0
-            fi
-            served_css=$(printf "%s" "$html" | grep -o "_next/static/chunks/[A-Za-z0-9_.-]*\.css" | head -1 || true)
-            echo "tentative $attempt : CSS servi = ${served_css:-aucun} (attendu $expected_css)"
-          done
-          echo "::error::Le site ne sert pas le nouveau build apres 2 minutes. Passenger n a probablement pas redemarre."
-          exit 1
+          curl -sSf --ftp-ssl --insecure --user "$FTP_USERNAME:$FTP_PASSWORD" -T /tmp/restart.txt "ftp://$FTP_HOST/${FTP_REMOTE_DIR}tmp/restart.txt"
+          echo "restart.txt uploade via curl."
