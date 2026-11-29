@@ -46,7 +46,7 @@ jobs:
             **/.git*
             **/.git*/**
 
-      - name: Purger le cache de routes Next sur le serveur
+      - name: Purger le cache et redemarrer Passenger
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -55,20 +55,38 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_HOST" -e "set ssl:verify-certificate no; rm -r -f \"$FTP_REMOTE_DIR/.next/server/route-cache\"; bye" 2>&1 || echo "Aucun cache de routes a purger (ou purge impossible) : la verification ci-dessous tranchera."
+          echo "$GITHUB_SHA $(date -u +%Y-%m-%dT%H:%M:%SZ)" > /tmp/restart.txt
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_HOST" <<LFTP
+          set ssl:verify-certificate no
+          rm -r -f "$FTP_REMOTE_DIR/.next/server/route-cache"
+          rm -f "$FTP_REMOTE_DIR/tmp/restart.txt"
+          put /tmp/restart.txt -o "$FTP_REMOTE_DIR/tmp/restart.txt"
+          bye
+          LFTP
+          echo "Cache purge et restart.txt re-uploade."
 
-      - name: Verifier que le site sert bien le nouveau build
+      - name: Enregistrer le hash CSS du nouveau build
+        id: build_css
+        run: |
+          css=$(find .next/static/chunks -name '*.css' -printf '%f\n' | head -1)
+          echo "css_file=$css" >> "$GITHUB_OUTPUT"
+          echo "CSS du nouveau build : $css"
+
+      - name: Verifier que le site sert le nouveau build
         run: |
           set -euo pipefail
           url="${{ secrets.SITE_URL }}"
-          for attempt in 1 2 3 4 5 6; do
+          expected_css="${{ steps.build_css.outputs.css_file }}"
+          echo "CSS attendu : $expected_css"
+          for attempt in 1 2 3 4 5 6 7 8; do
             sleep 15
             html=$(curl -sS "$url/?deploy-check=$GITHUB_SHA" || true)
-            css=$(printf "%s" "$html" | grep -o "_next/static/chunks/[A-Za-z0-9_.-]*\.css" | head -1 || true)
-            if [ -z "$css" ]; then echo "tentative $attempt : aucune feuille de style referencee"; continue; fi
-            code=$(curl -sS -o /dev/null -w "%{http_code}" "$url/$css")
-            echo "tentative $attempt : $css -> $code"
-            if [ "$code" = "200" ]; then echo "Le site sert le nouveau build."; exit 0; fi
+            if printf "%s" "$html" | grep -q "$expected_css"; then
+              echo "tentative $attempt : le site sert le nouveau build ($expected_css)."
+              exit 0
+            fi
+            served_css=$(printf "%s" "$html" | grep -o "_next/static/chunks/[A-Za-z0-9_.-]*\.css" | head -1 || true)
+            echo "tentative $attempt : CSS servi = ${served_css:-aucun} (attendu $expected_css)"
           done
-          echo "::error::Le CSS reference par la page est introuvable : l application n a pas redemarre sur le nouveau build."
+          echo "::error::Le site ne sert pas le nouveau build apres 2 minutes. Passenger n a probablement pas redemarre."
           exit 1
