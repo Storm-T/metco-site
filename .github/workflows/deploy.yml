@@ -23,22 +23,36 @@ jobs:
         run: npm ci
 
       - name: Build (standalone)
-        run: npm run build
+        run: |
+          rm -rf .next
+          npm run build
         env:
           NEXT_PUBLIC_SITE_URL: ${{ secrets.SITE_URL }}
+
+      - name: Verify build output
+        run: |
+          echo "--- Checking CTA link in pre-rendered HTML ---"
+          grep -o 'href="[^"]*"[^>]*>Nous contacter' .next/server/app/index.html || true
+          echo "--- Static files ---"
+          find .next/standalone/.next/static -type f | head -20
+          CSS_FILE=$(find .next/standalone/.next/static -name '*.css' -type f | head -1)
+          echo "CSS file: $CSS_FILE"
+          if [ -z "$CSS_FILE" ]; then echo "ERROR: No CSS files!" && exit 1; fi
 
       - name: Prepare standalone bundle
         run: |
           cp -r public .next/standalone/public
           rm -rf .next/standalone/.next/static
           cp -r .next/static .next/standalone/.next/static
-          echo "--- Static files in standalone bundle ---"
-          find .next/standalone/.next/static -type f | head -20
-          CSS_FILE=$(find .next/standalone/.next/static -name '*.css' -type f | head -1)
-          echo "CSS file: $CSS_FILE"
-          if [ -z "$CSS_FILE" ]; then echo "ERROR: No CSS files!" && exit 1; fi
           mkdir -p .next/standalone/tmp
           echo "$GITHUB_SHA $(date -u +%Y-%m-%dT%H:%M:%SZ)" > .next/standalone/tmp/restart.txt
+
+      - name: Create .env.local on bundle
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM_EMAIL: ${{ secrets.RESEND_FROM_EMAIL }}
+        run: |
+          printf 'RESEND_API_KEY=%s\nRESEND_FROM_EMAIL=%s\n' "$RESEND_API_KEY" "$RESEND_FROM_EMAIL" > .next/standalone/.env.local
 
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -48,7 +62,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: .next/standalone/
           server-dir: ${{ secrets.FTP_REMOTE_DIR }}
-          state-name: deploy-state-v3
+          state-name: deploy-state-v4
           exclude: |
             **/.git*
             **/.git*/**
@@ -77,5 +91,7 @@ jobs:
           FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
         run: |
           echo "$GITHUB_SHA $(date -u +%Y-%m-%dT%H:%M:%SZ)" > /tmp/restart.txt
-          curl -sSf --ftp-ssl --insecure --user "$FTP_USERNAME:$FTP_PASSWORD" -T /tmp/restart.txt "ftp://$FTP_HOST/${FTP_REMOTE_DIR}tmp/restart.txt"
+          curl -sSf --ftp-ssl --insecure --user "$FTP_USERNAME:$FTP_PASSWORD" \
+            -T /tmp/restart.txt \
+            "ftp://$FTP_HOST/${FTP_REMOTE_DIR}tmp/restart.txt"
           echo "restart.txt uploade via curl."
