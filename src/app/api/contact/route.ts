@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+let _resend: Resend | undefined
+function resend() {
+  return (_resend ??= new Resend(process.env.RESEND_API_KEY))
+}
 
 const esc = (s: unknown) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -32,7 +35,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Adresse email invalide.' }, { status: 400 })
   }
 
-  const { error } = await resend.emails.send({
+  const { error } = await resend().emails.send({
     from: `METCO Site <${process.env.RESEND_FROM_EMAIL ?? 'onboarding@resend.dev'}>`,
     to: ['contact@metco237.com'],
     replyTo: email,
