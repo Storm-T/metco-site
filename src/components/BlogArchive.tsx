@@ -9,11 +9,16 @@ import { articles } from '@/lib/site-content'
 export default function BlogArchive() {
   const [query, setQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState('Tout')
-  const visibleArticles = useMemo(() => articles.filter((article) => {
+  const [page, setPage] = useState(1)
+  const PER_PAGE = 6
+  const filtered = useMemo(() => articles.filter((article) => {
     const matchesQuery = article.title.toLocaleLowerCase('fr').includes(query.trim().toLocaleLowerCase('fr'))
     const matchesCategory = activeCategory === 'Tout' || article.category === activeCategory
     return matchesQuery && matchesCategory
   }), [activeCategory, query])
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE))
+  const safePage = Math.min(page, totalPages)
+  const visibleArticles = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE)
 
   return (
     <section className="px-5 py-16 md:px-8 md:py-[97px]">
@@ -39,39 +44,41 @@ export default function BlogArchive() {
             ))}
           </div>
           {visibleArticles.length === 0 && <p className="col-span-full bg-[#eef2f4] p-8 text-center text-[14px] text-[#595a5c]">Aucun article ne correspond à votre recherche.</p>}
-          <nav aria-label="Pagination du blog" className="mt-9 flex justify-center gap-2">
-            <span className="grid size-10 place-items-center bg-[#056c8f] text-[12px] font-bold text-white" aria-current="page">1</span>
-            <span className="grid size-10 place-items-center bg-[#eef2f4] text-[12px] font-bold text-[#011a23]">2</span>
-            <span className="grid size-10 place-items-center bg-[#eef2f4] text-[12px] font-bold text-[#011a23]">3</span>
-          </nav>
+          {totalPages > 1 && (
+            <nav aria-label="Pagination du blog" className="mt-9 flex justify-center gap-2">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                <button key={n} type="button" onClick={() => setPage(n)} aria-current={n === safePage ? 'page' : undefined} className={`grid size-10 place-items-center text-[12px] font-bold ${n === safePage ? 'bg-[#056c8f] text-white' : 'bg-[#eef2f4] text-[#011a23] transition-colors hover:bg-[#056c8f] hover:text-white'}`}>{n}</button>
+              ))}
+            </nav>
+          )}
         </div>
 
         <aside className="space-y-7 lg:sticky lg:top-[130px]">
           <form onSubmit={(event) => event.preventDefault()} className="flex bg-[#eef2f4] p-2">
             <label className="sr-only" htmlFor="blog-search">Rechercher un article</label>
-            <input id="blog-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Rechercher..." className="h-11 min-w-0 flex-1 bg-white px-3 text-[12px] outline-none focus:ring-1 focus:ring-[#056c8f]" />
+            <input id="blog-search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1) }} placeholder="Rechercher..." className="h-11 min-w-0 flex-1 bg-white px-3 text-[12px] outline-none focus:ring-1 focus:ring-[#056c8f]" />
             <button type="submit" aria-label="Rechercher" className="metco-btn metco-btn--compact grid size-11 shrink-0 place-items-center bg-[#056c8f] text-white"><Search size={18} aria-hidden="true" /></button>
           </form>
           <div className="bg-[#eef2f4] p-6">
-            <h2 className="font-gobold text-[19px] uppercase text-[#011a23]">Actualités récentes</h2>
+            <h2 className="text-[19px] font-bold uppercase text-[#011a23]">Actualités récentes</h2>
             <div className="mt-5 space-y-4">
               {articles.slice(0, 3).map((article) => (
                 <Link key={article.slug} href={`/blog/${article.slug}`} className="group flex gap-3 border-b border-slate-300 pb-4 last:border-0 last:pb-0">
                   <span className="relative block size-[68px] shrink-0 overflow-hidden"><Image src={article.image} alt="" fill sizes="68px" className="object-cover transition-transform duration-500 group-hover:scale-105" /></span>
-                  <span className="font-gobold text-[11px] uppercase leading-[1.35] text-[#011a23] transition-colors group-hover:text-[#056c8f]">{article.title}</span>
+                  <span className="text-[11px] font-bold uppercase leading-[1.35] text-[#011a23] transition-colors group-hover:text-[#056c8f]">{article.title}</span>
                 </Link>
               ))}
             </div>
           </div>
           <div className="bg-[#eef2f4] p-6">
-            <h2 className="font-gobold text-[19px] uppercase text-[#011a23]">Catégories</h2>
+            <h2 className="text-[19px] font-bold uppercase text-[#011a23]">Catégories</h2>
             <ul className="mt-4 space-y-3 text-[12px] font-bold text-[#595a5c]">
-              {['Tout', ...new Set(articles.map((article) => article.category))].map((category) => <li key={category} className="border-b border-slate-300 pb-3 last:border-0"><button type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)} className={`flex w-full items-center justify-between text-left transition-colors hover:text-[#056c8f] ${activeCategory === category ? 'text-[#056c8f]' : ''}`}>{category}<ChevronRight size={16} aria-hidden="true" /></button></li>)}
+              {['Tout', ...new Set(articles.map((article) => article.category))].map((category) => <li key={category} className="border-b border-slate-300 pb-3 last:border-0"><button type="button" aria-pressed={activeCategory === category} onClick={() => { setActiveCategory(category); setPage(1) }} className={`flex w-full items-center justify-between text-left transition-colors hover:text-[#056c8f] ${activeCategory === category ? 'text-[#056c8f]' : ''}`}>{category}<ChevronRight size={16} aria-hidden="true" /></button></li>)}
             </ul>
           </div>
           <div className="bg-[#eef2f4] p-6">
-            <h2 className="font-gobold text-[19px] uppercase text-[#011a23]">Tags</h2>
-            <div className="mt-4 flex flex-wrap gap-2">{['Métal', 'Chantier', 'Industrie', 'Pergola', 'Soudure'].map((tag) => <button key={tag} type="button" onClick={() => setQuery(tag)} className="metco-btn metco-btn--blue metco-btn--compact bg-white px-3 py-2 text-[10px] font-bold uppercase text-[#595a5c] hover:text-white">{tag}</button>)}</div>
+            <h2 className="text-[19px] font-bold uppercase text-[#011a23]">Tags</h2>
+            <div className="mt-4 flex flex-wrap gap-2">{['Métal', 'Chantier', 'Industrie', 'Pergola', 'Soudure'].map((tag) => <button key={tag} type="button" onClick={() => { setQuery(tag); setPage(1) }} className="metco-btn metco-btn--blue metco-btn--compact bg-white px-3 py-2 text-[10px] font-bold uppercase text-[#595a5c] hover:text-white">{tag}</button>)}</div>
           </div>
           <div className="bg-[#011a23] p-6 text-white"><p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#54bad5]">Un projet ?</p><p className="font-gobold mt-3 text-[22px] uppercase leading-tight">Parlons de vos besoins techniques.</p><Link href="/contact" className="metco-btn mt-5 inline-flex items-center justify-center bg-[#056c8f] font-extrabold uppercase text-white">Nous contacter</Link></div>
         </aside>

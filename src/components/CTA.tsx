@@ -15,7 +15,7 @@ export default function CTA() {
 
         <div className="mb-10 flex justify-center sm:mb-12">
           <Link
-            href="mailto:contact@metco237.com"
+            href="/contact"
             className="metco-btn inline-flex items-center justify-center bg-[#056c8f] font-medium text-white"
           >
             Nous contacter

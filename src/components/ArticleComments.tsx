@@ -17,7 +17,7 @@ export default function ArticleComments({ title }: { title: string }) {
                 <p className="text-[11px] font-extrabold uppercase text-[#011a23]">{item.name}</p>
                 <p className="mt-1 text-[11px] text-[#69777d]">{item.date}</p>
                 <p className="mt-5 max-w-[540px] text-[13px] leading-6 text-[#595a5c]">{comment}</p>
-                <a href={`mailto:contact@metco237.com?subject=${encodeURIComponent(`Réponse au commentaire — ${title}`)}`} className="metco-btn mt-4 inline-flex items-center justify-center bg-[#056c8f] font-bold uppercase text-white">Répondre</a>
+                <a href="/contact" className="metco-btn mt-4 inline-flex items-center justify-center bg-[#056c8f] font-bold uppercase text-white">Répondre</a>
               </div>
             </article>
           ))}

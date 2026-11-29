@@ -3,8 +3,6 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import PageBanner from '@/components/PageBanner'
-import ArticleCommentForm from '@/components/ArticleCommentForm'
-import ArticleComments from '@/components/ArticleComments'
 import JsonLd, { breadcrumbJsonLd } from '@/components/JsonLd'
 import SitePageShell from '@/components/SitePageShell'
 import { pageMetadata, siteUrl } from '@/lib/seo'
@@ -85,20 +83,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <p className="mt-4 text-[15px] leading-7 text-[#595a5c]">L’échange avec le client, la préparation technique et le suivi de fabrication permettent d’orienter le projet vers une solution fiable. Nos équipes restent disponibles pour étudier vos plans, vos dimensions ou vos premières idées.</p>
             <div className="mt-8 border-l-4 border-[#056c8f] bg-[#eef2f4] p-6 text-[16px] font-semibold leading-7 text-[#011a23]">Un projet réussi associe une conception adaptée, une exécution rigoureuse et une attention constante à l’usage de l’ouvrage.</div>
             <p className="mt-6 text-[15px] leading-7 text-[#595a5c]">Vous préparez un projet ? <Link href="/contact" className="font-bold text-[#056c8f] underline decoration-[#056c8f]/40 underline-offset-4 hover:text-[#011a23]">Parlez-en avec notre équipe.</Link></p>
-            <div className="mt-10 border-t border-slate-200 pt-8">
-              <h3 className="font-gobold text-[22px] uppercase text-[#011a23]">Laisser un commentaire</h3>
-              <p className="mt-2 text-[13px] text-[#69777d]">Une question sur cet article ? Envoyez-la à METCO.</p>
-              <a href={`mailto:contact@metco237.com?subject=${encodeURIComponent(`Commentaire — ${article.title}`)}`} className="metco-btn mt-5 inline-flex items-center justify-center bg-[#056c8f] font-extrabold uppercase text-white">Écrire à METCO</a>
-            </div>
           </article>
           <aside className="space-y-7 lg:sticky lg:top-[130px]">
             <div className="bg-[#eef2f4] p-6">
-              <h3 className="font-gobold text-[20px] uppercase text-[#011a23]">Derniers articles</h3>
+              <h3 className="text-[20px] font-bold uppercase text-[#011a23]">Derniers articles</h3>
               <div className="mt-5 space-y-4">
                 {articles.filter((item) => item.slug !== article.slug).map((item) => (
                   <Link key={item.slug} href={`/blog/${item.slug}`} className="group flex gap-3 border-b border-slate-300 pb-4 last:border-0 last:pb-0">
                     <span className="relative block size-[72px] shrink-0 overflow-hidden"><Image src={item.image} alt="" fill sizes="72px" className="object-cover transition-transform duration-500 group-hover:scale-105" /></span>
-                    <span className="font-gobold text-[12px] uppercase leading-[1.35] text-[#011a23] transition-colors group-hover:text-[#056c8f]">{item.title}</span>
+                    <span className="text-[12px] font-bold uppercase leading-[1.35] text-[#011a23] transition-colors group-hover:text-[#056c8f]">{item.title}</span>
                   </Link>
                 ))}
               </div>
@@ -107,8 +100,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </aside>
         </div>
       </section>
-      <ArticleComments title={article.title} />
-      <ArticleCommentForm title={article.title} />
     </SitePageShell>
   )
 }

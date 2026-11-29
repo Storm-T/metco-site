@@ -63,7 +63,7 @@ export default function WhyMetco() {
             </div>
 
             <Link
-              href="#contact"
+              href="/contact"
               className="metco-btn metco-btn--blue inline-flex items-center justify-center self-start bg-[#011a23] font-medium text-white"
             >
               Parlons de votre projet

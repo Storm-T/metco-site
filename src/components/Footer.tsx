@@ -36,7 +36,7 @@ const contacts = [
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#011a23] text-white">
+    <footer className="relative mt-16 bg-[#011a23] text-white">
       {/* Vertical rule between the brand block and the widgets */}
       <div aria-hidden="true" className="absolute left-[33.52%] top-0 hidden h-[475px] w-px bg-white/10 lg:block" />
 

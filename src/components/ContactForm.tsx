@@ -1,20 +1,39 @@
 ﻿'use client'
 
-import type { FormEvent } from 'react'
+import { type FormEvent, useState } from 'react'
+
+type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 export default function ContactForm() {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<Status>('idle')
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    const subject = `Demande METCO — ${String(form.get('subject'))}`
-    const body = [
-      `Nom : ${form.get('name')}`,
-      `Email : ${form.get('email')}`,
-      `Téléphone : ${form.get('phone')}`,
-      '',
-      String(form.get('message')),
-    ].join('\n')
-    window.location.href = `mailto:contact@metco237.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    const formEl = event.currentTarget
+    setStatus('sending')
+
+    const form = new FormData(formEl)
+    const payload = {
+      name: form.get('name'),
+      email: form.get('email'),
+      phone: form.get('phone'),
+      subject: form.get('subject'),
+      message: form.get('message'),
+    }
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+
+      if (!res.ok) throw new Error()
+      setStatus('sent')
+      formEl.reset()
+    } catch {
+      setStatus('error')
+    }
   }
 
   const fieldClassName = 'contact-field h-[90px] w-full border-0 bg-[#eef2f4] px-[25px] text-[16px] leading-[30px] text-[#595a5c] placeholder:text-[#595a5c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#056c8f]'
@@ -54,10 +73,22 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="metco-btn metco-btn--blue mx-auto mt-[50px] flex h-[55px] w-[247px] items-center justify-center bg-[#011a23] text-[20px] font-medium normal-case text-white"
+        disabled={status === 'sending'}
+        className="metco-btn metco-btn--blue mx-auto mt-[50px] flex h-[55px] w-[247px] items-center justify-center bg-[#011a23] text-[20px] font-medium normal-case text-white disabled:opacity-60"
       >
-        Envoyer
+        {status === 'sending' ? 'Envoi…' : 'Envoyer'}
       </button>
+
+      {status === 'sent' && (
+        <p className="mt-5 text-center text-[15px] font-semibold text-green-600">
+          Message envoyé avec succès. Nous vous répondrons sous 24h.
+        </p>
+      )}
+      {status === 'error' && (
+        <p className="mt-5 text-center text-[15px] font-semibold text-red-600">
+          Une erreur est survenue. Veuillez réessayer ou nous écrire à contact@metco237.com.
+        </p>
+      )}
     </form>
   )
 }
