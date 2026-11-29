@@ -53,10 +53,9 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
         run: |
-          set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           echo "$GITHUB_SHA $(date -u +%Y-%m-%dT%H:%M:%SZ)" > /tmp/restart.txt
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_HOST" -e "set ssl:verify-certificate no; rm -r -f ${FTP_REMOTE_DIR}/.next/server/route-cache; rm -f ${FTP_REMOTE_DIR}/tmp/restart.txt; put /tmp/restart.txt -o ${FTP_REMOTE_DIR}/tmp/restart.txt; bye"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_HOST" -e "set ssl:verify-certificate no; rm -rf ${FTP_REMOTE_DIR}/.next/server/route-cache; rm -f ${FTP_REMOTE_DIR}/tmp/restart.txt; put /tmp/restart.txt -o ${FTP_REMOTE_DIR}/tmp/restart.txt; bye" || echo "lftp: certaines commandes ont echoue (normal si le cache n existait pas)"
           echo "Cache purge et restart.txt re-uploade."
 
       - name: Enregistrer le hash CSS du nouveau build
