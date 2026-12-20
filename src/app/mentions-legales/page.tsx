@@ -16,15 +16,15 @@ export const metadata: Metadata = {
 
 /**
  * TODO avant la mise en ligne : remplacer chaque valeur entre crochets
- * (forme juridique, capital, directeur de publication, hébergeur).
+ * (directeur de publication).
  */
 const legal = {
-  company: 'METCO — Métallic Constructions',
-  legalForm: '[Forme juridique et capital social à compléter]',
+  company: 'METCO SARL — Métallic Constructions',
+  legalForm: 'Société à responsabilité limitée (SARL)',
   rccm: 'CM-DLA-03-2026-B13-00015',
   niu: 'M012618352579F',
   publisher: '[Nom du directeur de la publication à compléter]',
-  host: '[Nom, adresse et site web de l’hébergeur à compléter]',
+  host: 'LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris, France — www.lws.fr',
 }
 
 const h2 = 'font-gobold mt-12 text-[24px] uppercase leading-tight text-[#011a23] first:mt-0'
