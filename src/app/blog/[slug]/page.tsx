@@ -6,6 +6,7 @@ import PageBanner from '@/components/PageBanner'
 import JsonLd, { breadcrumbJsonLd } from '@/components/JsonLd'
 import SitePageShell from '@/components/SitePageShell'
 import { pageMetadata, siteUrl } from '@/lib/seo'
+import { articleBodies } from '@/lib/article-bodies'
 import { articles } from '@/lib/site-content'
 
 const MOIS: Record<string, string> = {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return pageMetadata({
     title: article.title,
-    description: `${article.title} — conseils et repères techniques par METCO, spécialiste de la construction métallique à Douala.`,
+    description: articleBodies[article.slug]?.summary ?? `${article.title} — conseils et repères techniques par METCO, spécialiste de la construction métallique à Douala.`,
     path: `/blog/${article.slug}`,
     image: article.image,
     type: 'article',
@@ -42,14 +43,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const article = articles.find((item) => item.slug === slug)
-  if (!article) notFound()
+  if (!article || !articleBodies[article.slug]) notFound()
 
   const published = isoDate(article)
+  const body = articleBodies[article.slug]
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: article.title,
+    description: body.summary,
     datePublished: published,
     dateModified: published,
     image: `${siteUrl}${article.image}`,
@@ -77,11 +80,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
             <div className="mt-6 flex flex-wrap gap-5 border-b border-slate-200 pb-4 text-[11px] font-extrabold uppercase tracking-wide text-[#66747a]"><span>Par METCO</span><span className="text-[#056c8f]">{article.category}</span><span>Actualités & conseils</span></div>
             <h2 className="font-gobold mt-6 text-[29px] uppercase leading-tight text-[#011a23] md:text-[36px]">{article.title}</h2>
-            <p className="mt-5 text-[15px] leading-7 text-[#595a5c]">La réussite d’un ouvrage métallique commence par une bonne compréhension du besoin. Chaque projet demande une étude de son environnement, de ses contraintes techniques et de l’usage attendu.</p>
-            <h3 className="font-gobold mt-8 text-[22px] uppercase text-[#011a23]">De l’étude à la réalisation</h3>
-            <p className="mt-3 text-[15px] leading-7 text-[#595a5c]">Chez METCO, nous accompagnons les projets de construction métallique, de chaudronnerie et de tuyauterie industrielle avec une approche attentive à la précision, à la sécurité et à la durabilité. Les choix de conception et d’exécution sont adaptés à chaque ouvrage.</p>
-            <p className="mt-4 text-[15px] leading-7 text-[#595a5c]">L’échange avec le client, la préparation technique et le suivi de fabrication permettent d’orienter le projet vers une solution fiable. Nos équipes restent disponibles pour étudier vos plans, vos dimensions ou vos premières idées.</p>
-            <div className="mt-8 border-l-4 border-[#056c8f] bg-[#eef2f4] p-6 text-[16px] font-semibold leading-7 text-[#011a23]">Un projet réussi associe une conception adaptée, une exécution rigoureuse et une attention constante à l’usage de l’ouvrage.</div>
+            <p className="mt-5 text-[15px] leading-7 text-[#595a5c]">{body.intro}</p>
+            {body.sections.map((section) => (
+              <div key={section.heading}>
+                <h3 className="font-gobold mt-8 text-[22px] uppercase text-[#011a23]">{section.heading}</h3>
+                {section.paragraphs.map((paragraph, index) => (
+                  <p key={index} className={`${index === 0 ? 'mt-3' : 'mt-4'} text-[15px] leading-7 text-[#595a5c]`}>{paragraph}</p>
+                ))}
+              </div>
+            ))}
+            <div className="mt-8 border-l-4 border-[#056c8f] bg-[#eef2f4] p-6 text-[16px] font-semibold leading-7 text-[#011a23]">{body.quote}</div>
             <p className="mt-6 text-[15px] leading-7 text-[#595a5c]">Vous préparez un projet ? <Link href="/contact" className="font-bold text-[#056c8f] underline decoration-[#056c8f]/40 underline-offset-4 hover:text-[#011a23]">Parlez-en avec notre équipe.</Link></p>
           </article>
           <aside className="space-y-7 lg:sticky lg:top-[130px]">

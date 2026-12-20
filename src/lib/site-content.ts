@@ -44,7 +44,7 @@ export const services = [
 ] as const
 
 export const projects = [
-  { slug: 'stainless-steel-welding', detailSlug: 'pergola-sur-mesure', title: 'Stainless steel welding', category: 'Pergolas', image: '/assets/rectangle57.jpg' },
+  { slug: 'pergola-sur-mesure', title: 'Pergola sur mesure', category: 'Pergolas', image: '/assets/rectangle57.jpg' },
   { slug: 'pergola-contemporaine', title: 'Pergola contemporaine', category: 'Structures métalliques', image: '/assets/rectangle58.jpg' },
   { slug: 'structure-metallique', title: 'Structure métallique', category: 'Construction', image: '/assets/rectangle61.jpg' },
   { slug: 'installation-industrielle', title: 'Installation industrielle', category: 'Tuyauterie', image: '/assets/rectangle59.jpg' },

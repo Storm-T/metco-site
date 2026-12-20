@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Site vitrine METCO
 
-## Getting Started
+Site de METCO — Métallic Constructions (Douala, Cameroun), construit avec Next.js 16, React 19 et Tailwind CSS 4.
 
-First, run the development server:
+## Développement
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev    # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Où modifier le contenu
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Services, réalisations, FAQ, liste des articles, galerie : `src/lib/site-content.ts`
+- Texte des articles du blog : `src/lib/article-bodies.ts`
+- Liens réseaux sociaux : `src/lib/socials.ts`
+- Coordonnées et référencement (SEO) : `src/lib/seo.ts`
+- Mentions légales : `src/app/mentions-legales/page.tsx` (valeurs entre crochets à compléter)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Formulaire de contact
 
-## Learn More
+`src/app/api/contact/route.ts` envoie les messages à contact@metco237.com via [Resend](https://resend.com).
+Variables d'environnement : `RESEND_API_KEY` et `RESEND_FROM_EMAIL` (adresse d'un domaine vérifié dans Resend).
 
-To learn more about Next.js, take a look at the following resources:
+## Déploiement
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Chaque push sur `main` lance `.github/workflows/deploy.yml` : build en mode `standalone`, puis envoi par FTP
+vers l'hébergement cPanel. Secrets GitHub nécessaires : `SITE_URL`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`,
+`FTP_HOST`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_REMOTE_DIR`.

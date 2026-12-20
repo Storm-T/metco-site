@@ -12,7 +12,8 @@ import { featuredProject, projects } from '@/lib/site-content'
 export const instant = false
 
 export function generateStaticParams() {
-  return [...projects.map((project) => ({ slug: project.slug })), { slug: featuredProject.slug }]
+  const slugs = new Set<string>([...projects.map((project) => project.slug), featuredProject.slug])
+  return [...slugs].map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -73,7 +74,7 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
             <dl className="mt-5 divide-y divide-slate-300 text-[13px]">
               <div className="flex justify-between gap-3 py-3"><dt className="font-bold text-[#011a23]">Service</dt><dd className="text-right text-[#595a5c]">{project.category}</dd></div>
               <div className="flex justify-between gap-3 py-3"><dt className="font-bold text-[#011a23]">Type de structure</dt><dd className="text-right text-[#595a5c]">{isPergola ? 'Pergola métallique' : 'Structure métallique'}</dd></div>
-              <div className="flex justify-between gap-3 py-3"><dt className="font-bold text-[#011a23]">Client</dt><dd className="text-right text-[#595a5c]">{isPergola ? 'Harold' : 'METCO'}</dd></div>
+              <div className="flex justify-between gap-3 py-3"><dt className="font-bold text-[#011a23]">Client</dt><dd className="text-right text-[#595a5c]">{isPergola ? 'Particulier' : 'Professionnel'}</dd></div>
               <div className="flex justify-between gap-3 py-3"><dt className="font-bold text-[#011a23]">Localisation</dt><dd className="text-right text-[#595a5c]">Douala, Cameroun</dd></div>
             </dl>
             <Link href="/contact" className="metco-btn mt-5 flex items-center justify-center bg-[#056c8f] font-extrabold uppercase text-white">Parler d’un projet similaire</Link>

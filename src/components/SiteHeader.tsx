@@ -5,18 +5,13 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Clock, Mail, Menu, Phone, Plus, X } from 'lucide-react'
 import { services } from '@/lib/site-content'
+import { socialLinks } from '@/lib/socials'
 
 const serviceLinks = services.map((service) => ({
   label: service.title,
   href: `/services/${service.slug}`,
 }))
 
-/** Brand marks stay as SVG files: Lucide carries no trademarked logos. */
-const socialLinks = [
-  { label: 'Facebook', icon: '/assets/vector.svg' },
-  { label: 'Instagram', icon: '/assets/group.svg' },
-  { label: 'TikTok', icon: '/assets/vector1.svg' },
-]
 
 const navLinks = [
   { label: 'Accueil', href: '/', key: 'home' },
@@ -27,7 +22,7 @@ const navLinks = [
   { label: 'Blog', href: '/blog', key: 'blog' },
 ] as const
 
-type PageKey = (typeof navLinks)[number]['key'] | 'contact'
+type PageKey = (typeof navLinks)[number]['key'] | 'contact' | 'legal'
 
 const navLinkClass = (isActive: boolean) =>
   `nav-link relative py-3 text-[15px] font-semibold uppercase transition-colors hover:text-[#056c8f] ${isActive ? 'text-[#056c8f]' : 'text-[#595a5c]'}`
@@ -77,17 +72,22 @@ export default function SiteHeader({ activePage }: { activePage: PageKey }) {
   const barRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setPinned(window.scrollY > 80)
-    onScroll()
+    const onScroll = () => {
+      const isPinned = window.scrollY > 80
+      setPinned(isPinned)
+      // Reset here rather than in an effect, so the next pin slides in again.
+      if (!isPinned) setSlidIn(false)
+    }
+    const first = requestAnimationFrame(onScroll)
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      cancelAnimationFrame(first)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   useEffect(() => {
-    if (!pinned) {
-      setSlidIn(false)
-      return
-    }
+    if (!pinned) return
     const frame = requestAnimationFrame(() => setSlidIn(true))
     return () => cancelAnimationFrame(frame)
   }, [pinned])
@@ -125,11 +125,11 @@ export default function SiteHeader({ activePage }: { activePage: PageKey }) {
               </span>
             </div>
             <div className="flex items-center gap-4 text-white/85">
-              <span className="hidden items-center gap-2 sm:flex"><Clock size={14} aria-hidden="true" /> 8:30am - 5:30pm</span>
+              <span className="hidden items-center gap-2 sm:flex"><Clock size={14} aria-hidden="true" /> Lun–Sam, 8h30 – 17h30</span>
               {socialLinks.map((social) => (
-                <Link key={social.label} href="#" aria-label={social.label} className="transition-opacity hover:opacity-100 opacity-80">
+                <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`${social.label} (nouvel onglet)`} className="transition-opacity hover:opacity-100 opacity-80">
                   <Image src={social.icon} alt="" width={14} height={14} />
-                </Link>
+                </a>
               ))}
             </div>
           </div>

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Globe, MapPin, Phone } from 'lucide-react'
+import { socialLinks } from '@/lib/socials'
 
 const quickLinks = [
   { label: 'Pergolas', href: '/services/pergola-sur-mesure' },
@@ -22,16 +23,10 @@ const galleryImages = [
   '/assets/rectangle112.jpg',
 ]
 
-const socials = [
-  { src: '/assets/vector.svg', alt: 'Facebook', size: 20 },
-  { src: '/assets/group.svg', alt: 'Instagram', size: 20 },
-  { src: '/assets/vector1.svg', alt: 'TikTok', size: 20 },
-]
-
-const contacts = [
-  { Icon: Phone, label: 'Téléphone', lines: ['+237 698 158 692', '+237 676 634 160'] },
-  { Icon: Globe, label: 'Web', lines: ['metco237.com', 'contact@metco237.com'] },
-  { Icon: MapPin, label: 'Adresse', lines: ['PK 11, Douala', 'Cameroun'] },
+const contacts: { Icon: typeof Phone; label: string; lines: { text: string; href?: string }[] }[] = [
+  { Icon: Phone, label: 'Téléphone', lines: [{ text: '+237 698 158 692', href: 'tel:+237698158692' }, { text: '+237 676 634 160', href: 'tel:+237676634160' }] },
+  { Icon: Globe, label: 'Web', lines: [{ text: 'metco237.com', href: '/' }, { text: 'contact@metco237.com', href: 'mailto:contact@metco237.com' }] },
+  { Icon: MapPin, label: 'Adresse', lines: [{ text: 'PK 11, Douala' }, { text: 'Cameroun' }] },
 ]
 
 export default function Footer() {
@@ -49,15 +44,17 @@ export default function Footer() {
               Nous accompagnons les projets de construction métallique, de chaudronnerie et de tuyauterie industrielle avec des solutions pensées pour répondre aux exigences techniques de chaque ouvrage.
             </p>
             <div className="mt-[15px] flex gap-[18px]">
-              {socials.map((social) => (
-                <Link
-                  key={social.alt}
-                  href="#"
-                  aria-label={social.alt}
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${social.label} (nouvel onglet)`}
                   className="footer-icon-wrap grid h-[37px] w-[37px] place-items-center rounded-full"
                 >
-                  <Image src={social.src} alt="" width={social.size} height={social.size} />
-                </Link>
+                  <Image src={social.icon} alt="" width={20} height={20} />
+                </a>
               ))}
             </div>
           </div>
@@ -86,18 +83,22 @@ export default function Footer() {
                     <contact.Icon size={18} />
                   </span>
                   <span className="text-[16px] leading-[20px] text-[#eef2f4]/40">
-                    {contact.lines.map((line, i) => (
-                      <span key={i} className="block">{line}</span>
-                    ))}
+                    {contact.lines.map((line) =>
+                      line.href ? (
+                        <a key={line.text} href={line.href} className="block transition-colors hover:text-white">{line.text}</a>
+                      ) : (
+                        <span key={line.text} className="block">{line.text}</span>
+                      ),
+                    )}
                   </span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Gallery */}
+          {/* Galerie */}
           <div id="galerie" className="lg:pt-[25px]">
-            <h2 className="font-outfit mb-6 text-[16px] font-bold uppercase text-white">Gallery</h2>
+            <h2 className="font-outfit mb-6 text-[16px] font-bold uppercase text-white">Galerie</h2>
             <div className="grid max-w-[167px] grid-cols-3 gap-[10px]">
               {galleryImages.map((image) => (
                 <Link
@@ -117,6 +118,8 @@ export default function Footer() {
       <div className="mt-12 h-px w-full bg-white/10 lg:mt-[93px]" />
       <p className="py-8 text-center text-[16px] font-semibold leading-[24px] text-[#eef2f4]/40 lg:py-[38px]">
         Copyright 2026 METCO. Powered by Harmonic Design
+        <span aria-hidden="true" className="mx-3">·</span>
+        <Link href="/mentions-legales" className="transition-colors hover:text-white">Mentions légales et confidentialité</Link>
       </p>
     </footer>
   )

@@ -1,6 +1,5 @@
 import SiteHeader from '@/components/SiteHeader'
 import Hero from '@/components/Hero'
-import PartnersBar from '@/components/PartnersBar'
 import Services from '@/components/Services'
 import About from '@/components/About'
 import WhyMetco from '@/components/WhyMetco'
@@ -31,7 +30,7 @@ export default function Home() {
       <JsonLd data={faqJsonLd} />
       <SiteHeader activePage="home" />
       <Hero />
-      <RevealSection><PartnersBar /></RevealSection>
+      {/* Bande partenaires masquée en attendant les vrais logos (voir PartnersBar). */}
       <RevealSection><Services /></RevealSection>
       <RevealSection direction="left"><About /></RevealSection>
       <RevealSection><Testimonials /></RevealSection>

@@ -3,7 +3,7 @@ import Footer from '@/components/Footer'
 import RevealSection from '@/components/RevealSection'
 import SiteHeader from '@/components/SiteHeader'
 
-type PageKey = 'home' | 'about' | 'services' | 'projects' | 'gallery' | 'blog' | 'contact'
+type PageKey = 'home' | 'about' | 'services' | 'projects' | 'gallery' | 'blog' | 'contact' | 'legal'
 
 export default function SitePageShell({ activePage, children }: { activePage: PageKey; children: ReactNode }) {
   return (
