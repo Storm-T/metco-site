@@ -39,14 +39,14 @@ export default function Process() {
             {steps.map((step, index) => (
               <div
                 key={index}
-                className={`relative px-[34px] pb-[20px] pt-[65px] text-center ${
+                className={`process-step lift-card relative px-[34px] pb-[20px] pt-[65px] text-center ${
                   step.dark
                     ? 'bg-[#011a23] min-h-[256px] md:-mt-[18px] md:pb-[38px] md:pt-[67px]'
                     : 'bg-white min-h-[220px]'
                 }`}
               >
                 {/* Number circle */}
-                <div className={`absolute left-1/2 top-[-35px] flex h-[70px] w-[70px] -translate-x-1/2 items-center justify-center rounded-full text-[24px] font-bold ${step.dark ? 'bg-[#056c8f] text-white' : 'bg-white text-[#011a23]'}`}>
+                <div className={`process-step__num absolute left-1/2 top-[-35px] flex h-[70px] w-[70px] -translate-x-1/2 items-center justify-center rounded-full text-[24px] font-bold ${step.dark ? 'bg-[#056c8f] text-white' : 'bg-white text-[#011a23]'}`}>
                   {step.num}
                 </div>
                 <h3 className={`font-outfit text-[24px] font-bold uppercase leading-[20px] ${step.dark ? 'mb-[31px] text-white' : 'mb-[15px] text-[#011a23]'}`}>

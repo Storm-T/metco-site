@@ -93,27 +93,6 @@
     transition-delay: 1700ms;
   }
 
-  /* ─── Services cards ────────────────────────────────────────────────────── */
-  .scroll-reveal.is-visible #services .grid > a.group,
-  .scroll-reveal.is-visible #process .grid > div,
-  .scroll-reveal.is-visible #blog .grid > div {
-    animation: card-fade-in 700ms ease both;
-  }
-
-  .scroll-reveal.is-visible #services .grid > a.group:nth-child(2),
-  .scroll-reveal.is-visible #process .grid > div:nth-child(2),
-  .scroll-reveal.is-visible #blog .grid > div:nth-child(2) { animation-delay: 100ms; }
-
-  .scroll-reveal.is-visible #services .grid > a.group:nth-child(3),
-  .scroll-reveal.is-visible #process .grid > div:nth-child(3),
-  .scroll-reveal.is-visible #blog .grid > div:nth-child(3) { animation-delay: 200ms; }
-
-  .scroll-reveal.is-visible #services .grid > a.group:nth-child(4) { animation-delay: 120ms; }
-  .scroll-reveal.is-visible #services .grid > a.group:nth-child(5) { animation-delay: 220ms; }
-  .scroll-reveal.is-visible #services .grid > a.group:nth-child(6) { animation-delay: 320ms; }
-
-  .scroll-reveal.is-visible #blog .grid > div:nth-child(2) > div:nth-child(2) { animation-delay: 200ms; }
-
   /* ─── Play button ───────────────────────────────────────────────────────── */
   #realisations .play-button-motion {
     animation: play-pulse 2.4s ease-in-out infinite;
@@ -379,9 +358,12 @@
     opacity: 0;
   }
 
+  /* `backwards` hands the element back to its own styles afterwards, so hover
+     transforms (lift-card) still work once the entrance has played. */
   .reveal-ready [data-reveal].is-revealed {
+    opacity: 1;
     animation-duration: 1250ms;
-    animation-fill-mode: both;
+    animation-fill-mode: backwards;
     animation-timing-function: ease;
   }
 
@@ -512,6 +494,129 @@ main#accueil #blog     { padding-block: 40px 88px; }
   main#accueil #blog     { padding-block: 32px 120px; }
 }
 
+/* ─── Block entrances (MotionLayer.tsx) ─────────────────────────────────────
+   Blocks below the fold start hidden and rise in, staggered, as they arrive.
+   `backwards` lets hover transforms take over once the entrance has played. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-pending {
+    opacity: 0;
+  }
+
+  .motion-pending.motion-in {
+    opacity: 1;
+    animation: motion-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--motion-delay, 0ms) backwards;
+  }
+
+  .motion-pending.motion-in[data-motion-variant="image"] {
+    animation-name: motion-unveil;
+    animation-duration: 1100ms;
+  }
+
+  /* Page banner: background drifts, title and breadcrumb rise on load */
+  .page-banner__bg {
+    animation: banner-drift 14s ease-out both;
+  }
+
+  .page-banner__title {
+    animation: motion-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards;
+  }
+
+  .page-banner__crumb {
+    animation: motion-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 350ms backwards;
+  }
+
+  /* ─── Hover feedback ──────────────────────────────────────────────────── */
+  .lift-card {
+    transition:
+      transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 450ms ease,
+      background-color 300ms ease;
+  }
+
+  .lift-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 40px -22px rgb(1 26 35 / 0.45);
+  }
+
+  .process-step__num {
+    transition: background-color 350ms ease, color 350ms ease, box-shadow 350ms ease;
+  }
+
+  .process-step:hover .process-step__num {
+    background-color: #056c8f;
+    color: #fff;
+    box-shadow: 0 0 0 6px rgb(5 108 143 / 0.15);
+  }
+
+  .stat-card:hover {
+    background-color: #fff;
+  }
+
+  .stat-card__icon {
+    transition: background-color 350ms ease, color 350ms ease;
+  }
+
+  .stat-card:hover .stat-card__icon {
+    background-color: #056c8f;
+    color: #fff;
+  }
+
+  .strength-row svg,
+  .strength-row p {
+    transition: transform 300ms ease, color 300ms ease;
+  }
+
+  .strength-row:hover svg {
+    transform: translateX(4px);
+  }
+
+  .strength-row:hover p {
+    color: #056c8f;
+  }
+
+  .contact-chip__icon {
+    transition: background-color 350ms ease, transform 350ms ease;
+  }
+
+  .contact-chip:hover .contact-chip__icon {
+    background-color: #056c8f;
+    transform: rotate(-8deg);
+  }
+
+  .faq-item {
+    transition: background-color 250ms ease;
+  }
+
+  .faq-item:hover {
+    background-color: #e3eaee;
+  }
+
+  .infinity-pulse {
+    animation: infinity-breathe 3.2s ease-in-out infinite;
+  }
+
+  #realisations {
+    overflow: hidden;
+  }
+
+  #realisations img {
+    transition: transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #realisations:hover img {
+    transform: scale(1.04);
+  }
+
+  .zoom-media {
+    transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .zoom-media:hover,
+  .group:hover > .zoom-media {
+    transform: scale(1.04);
+  }
+}
+
 /* ─── Keyframes ────────────────────────────────────────────────────────────── */
 @keyframes section-enter-up {
   from { opacity: 0; transform: translate3d(0, 22px, 0); }
@@ -554,9 +659,24 @@ main#accueil #blog     { padding-block: 40px 88px; }
   100% { transform: scale(1.2); }
 }
 
-@keyframes card-fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+@keyframes motion-rise {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes motion-unveil {
+  from { opacity: 0; clip-path: inset(16% 0 0 0); transform: translate3d(0, 24px, 0); }
+  to   { opacity: 1; clip-path: inset(0); transform: none; }
+}
+
+@keyframes infinity-breathe {
+  0%, 100% { transform: scale(1); color: #011a23; }
+  50%      { transform: scale(1.08); color: #056c8f; }
+}
+
+@keyframes banner-drift {
+  from { transform: scale(1.12); }
+  to   { transform: scale(1); }
 }
 
 @keyframes play-pulse {

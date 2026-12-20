@@ -7,7 +7,7 @@ const quickLinks = [
   { label: 'Pergolas', href: '/services/pergola-sur-mesure' },
   { label: 'Portails motorisés', href: '/services/portails-motorises' },
   { label: 'Réalisations', href: '/projects' },
-  { label: 'Construction métallique', href: '/services' },
+  { label: 'Construction métallique', href: '/services/charpentes-structures-metalliques' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -40,7 +40,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <Image src="/assets/image8.png" alt="METCO" width={213} height={91} className="h-auto w-[180px] object-contain lg:w-[213px]" />
-            <p className="mt-[25px] max-w-[267px] text-[12px] font-medium leading-[18px] text-[#eef2f4]/40">
+            <p className="mt-[25px] max-w-[267px] text-[14px] font-medium leading-[22px] text-[#eef2f4]/70">
               Nous accompagnons les projets de construction métallique, de chaudronnerie et de tuyauterie industrielle avec des solutions pensées pour répondre aux exigences techniques de chaque ouvrage.
             </p>
             <div className="mt-[15px] flex gap-[18px]">
@@ -65,7 +65,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-3">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="footer-link inline-block text-[16px] leading-[24px] text-[#eef2f4]/40">
+                  <Link href={link.href} className="footer-link inline-block text-[16px] leading-[24px] text-[#eef2f4]/70">
                     {link.label}
                   </Link>
                 </li>
@@ -82,7 +82,7 @@ export default function Footer() {
                   <span aria-hidden="true" className="footer-icon-wrap grid h-[37px] w-[37px] shrink-0 place-items-center rounded-full text-white">
                     <contact.Icon size={18} />
                   </span>
-                  <span className="text-[16px] leading-[20px] text-[#eef2f4]/40">
+                  <span className="text-[16px] leading-[20px] text-[#eef2f4]/70">
                     {contact.lines.map((line) =>
                       line.href ? (
                         <a key={line.text} href={line.href} className="block transition-colors hover:text-white">{line.text}</a>
@@ -116,7 +116,7 @@ export default function Footer() {
       </div>
 
       <div className="mt-12 h-px w-full bg-white/10 lg:mt-[93px]" />
-      <p className="py-8 text-center text-[16px] font-semibold leading-[24px] text-[#eef2f4]/40 lg:py-[38px]">
+      <p className="py-8 text-center text-[16px] font-semibold leading-[24px] text-[#eef2f4]/70 lg:py-[38px]">
         Copyright 2026 METCO. Powered by Harmonic Design
         <span aria-hidden="true" className="mx-3">·</span>
         <Link href="/mentions-legales" className="transition-colors hover:text-white">Mentions légales et confidentialité</Link>

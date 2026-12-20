@@ -1,5 +1,6 @@
 import { Children, type ReactNode } from 'react'
 import Footer from '@/components/Footer'
+import MotionLayer from '@/components/MotionLayer'
 import RevealSection from '@/components/RevealSection'
 import SiteHeader from '@/components/SiteHeader'
 
@@ -13,6 +14,7 @@ export default function SitePageShell({ activePage, children }: { activePage: Pa
         {Children.toArray(children).map((child, index) => <RevealSection key={index}>{child}</RevealSection>)}
       </main>
       <Footer />
+      <MotionLayer />
     </>
   )
 }

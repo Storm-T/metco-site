@@ -18,7 +18,7 @@ export default function About() {
               Une nouvelle génération d&apos;acteurs de la construction métallique
             </h2>
 
-            <div className="text-justify text-[14px] leading-[1.75] text-[#595a5c] sm:text-[15px]">
+            <div className="text-justify text-[15px] leading-[1.75] text-[#595a5c] sm:text-[16px]">
               <p>
                 METCO — Métallic Constructions est une entreprise créée en 2023 à l&apos;initiative de jeunes passionnés issus de la filière chaudronnerie.
               </p>
@@ -34,22 +34,22 @@ export default function About() {
 
             {/* Contacts */}
             <div className="mb-8 flex flex-wrap items-center gap-y-5 sm:mb-10">
-              <div className="flex items-center gap-3 pr-6 sm:pr-8">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#011a23] text-white">
+              <div className="contact-chip flex items-center gap-3 pr-6 sm:pr-8">
+                <div className="contact-chip__icon flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#011a23] text-white">
                   <MapPin size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-[12px] font-bold uppercase text-[#011a23] sm:text-[13px]">LOCALISATION</p>
+                  <p className="text-[13px] font-bold uppercase text-[#011a23] sm:text-[14px]">LOCALISATION</p>
                   <p className="text-[16px] font-bold text-[#056c8f] sm:text-[17px]">PK11, Douala</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 border-gray-200 sm:border-l sm:pl-8">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#011a23] text-white">
+              <div className="contact-chip flex items-center gap-3 border-gray-200 sm:border-l sm:pl-8">
+                <div className="contact-chip__icon flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#011a23] text-white">
                   <Phone size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-[12px] font-bold uppercase text-[#011a23] sm:text-[13px]">CONTACTS</p>
+                  <p className="text-[13px] font-bold uppercase text-[#011a23] sm:text-[14px]">CONTACTS</p>
                   <a href="tel:+237698158692" className="text-[16px] font-bold text-[#056c8f] sm:text-[17px]">+237 698 158 692</a>
                 </div>
               </div>

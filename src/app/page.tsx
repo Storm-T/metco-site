@@ -11,6 +11,7 @@ import Blog from '@/components/Blog'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import RevealSection from '@/components/RevealSection'
+import MotionLayer from '@/components/MotionLayer'
 import { faqs } from '@/lib/site-content'
 
 /** The home FAQ, repeated for search engines so it can appear as a rich result. */
@@ -40,6 +41,7 @@ export default function Home() {
       <RevealSection><Process /></RevealSection>
       <RevealSection><Blog /></RevealSection>
       <Footer />
+      <MotionLayer />
     </main>
   )
 }

@@ -67,8 +67,8 @@ export default function Hero() {
             {/* Content */}
             <div className="relative z-10 flex flex-col overflow-hidden px-5 py-16 sm:px-8 lg:px-[10%] lg:pb-0 lg:pt-[137px]">
               {/* Eyebrow badge */}
-              <div className="hero-slide__badge mb-5 flex w-fit max-w-full items-center bg-[#056c8f]/50 px-5 py-[7px] lg:mb-[19px] lg:h-10 lg:w-[415px] lg:py-0">
-                <p className="text-[10px] font-bold uppercase leading-[25px] text-white/50">{BADGE}</p>
+              <div className="hero-slide__badge mb-5 flex w-fit max-w-full items-center bg-[#056c8f]/50 px-5 py-[7px] lg:mb-[19px] lg:h-10 lg:py-0">
+                <p className="text-[12px] font-bold uppercase leading-[20px] text-white/70 lg:whitespace-nowrap lg:leading-[25px]">{BADGE}</p>
               </div>
 
               {/* Headline */}

@@ -1,45 +1,28 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, DoorOpen, Factory, Fence, HardHat, Layers, Warehouse } from 'lucide-react'
+import { ArrowRight, Cylinder, DoorOpen, Factory, Fence, Hammer, HardHat, Layers, Warehouse, type LucideIcon } from 'lucide-react'
+import { services, type ServiceIcon } from '@/lib/site-content'
 
-const services = [
-  {
-    title: 'PERGOLA SUR MESURE',
-    image: '/assets/rectangle57.jpg',
-    Icon: Fence,
-    href: '/services/pergola-sur-mesure',
-  },
-  {
-    title: 'PORTAILS MOTORISÉS',
-    image: '/assets/rectangle60.jpg',
-    Icon: DoorOpen,
-    href: '/services/portails-motorises',
-  },
-  {
-    title: 'CHARPENTES & STRUCTURES MÉTALLIQUES',
-    image: '/assets/rectangle61.jpg',
-    Icon: Warehouse,
-    href: '/services/charpentes-structures-metalliques',
-  },
-  {
-    title: 'COUVERTURE & BARDAGE',
-    image: '/assets/rectangle58.jpg',
-    Icon: Layers,
-    href: '/services/couverture-bardage',
-  },
-  {
-    title: 'TUYAUTERIE INDUSTRIELLE',
-    image: '/assets/rectangle59.jpg',
-    Icon: Factory,
-    href: '/services/tuyauterie-industrielle',
-  },
-  {
-    title: "MAIN-D'ŒUVRE QUALIFIÉE",
-    image: '/assets/rectangle62.jpg',
-    Icon: HardHat,
-    href: '/services/main-doeuvre-qualifiee',
-  },
-]
+const icons: Record<ServiceIcon, LucideIcon> = {
+  pergola: Fence,
+  portail: DoorOpen,
+  charpente: Warehouse,
+  couverture: Layers,
+  tuyauterie: Factory,
+  chaudronnerie: Cylinder,
+  'main-doeuvre': HardHat,
+  metallerie: Hammer,
+}
+
+type Card = { title: string; image: string; imageAlt: string; Icon: LucideIcon; href: string }
+
+const cards: Card[] = services.map((service) => ({
+  title: service.title,
+  image: service.image,
+  imageAlt: service.imageAlt,
+  Icon: icons[service.icon],
+  href: `/services/${service.slug}`,
+}))
 
 /**
  * `headingLevel` keeps the document outline intact: with the block heading hidden the
@@ -63,9 +46,10 @@ export default function Services({ showHeading = true }: { showHeading?: boolean
           De la conception à la réalisation, METCO mobilise son expertise technique pour répondre aux exigences des projets de construction, d&apos;infrastructure et d&apos;industrie.
         </p>
 
-        <div className="grid grid-cols-1 gap-x-[47px] gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-[52px]">
-          {services.map((service) => (
-            <ServiceCard key={service.href} service={service} CardTitle={CardTitle} />
+        {/* Six tracks on large screens, two per card, so an incomplete last row can sit centred. */}
+        <div className="grid grid-cols-1 gap-x-[47px] gap-y-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-y-[52px]">
+          {cards.map((card, index) => (
+            <ServiceCard key={card.href} card={card} CardTitle={CardTitle} className={cardPlacement(index, cards.length)} />
           ))}
         </div>
       </div>
@@ -73,13 +57,23 @@ export default function Services({ showHeading = true }: { showHeading?: boolean
   )
 }
 
-function ServiceCard({ service, CardTitle }: { service: (typeof services)[0]; CardTitle: 'h2' | 'h3' }) {
+/** Centres the cards of an incomplete last row (one left over on two columns, one or two on three). */
+function cardPlacement(index: number, total: number) {
+  const classes = ['lg:col-span-2']
+  const lastRowStart = total - (total % 3)
+  if (total % 3 === 1 && index === total - 1) classes.push('lg:col-start-3')
+  if (total % 3 === 2 && index === lastRowStart) classes.push('lg:col-start-2')
+  if (total % 2 === 1 && index === total - 1) classes.push('sm:col-span-2 sm:mx-auto sm:w-[calc(50%-23.5px)] lg:mx-0 lg:w-auto')
+  return classes.join(' ')
+}
+
+function ServiceCard({ card, CardTitle, className }: { card: Card; CardTitle: 'h2' | 'h3'; className: string }) {
   return (
-    <Link href={service.href} className="service-card group block">
+    <Link href={card.href} className={`service-card group block ${className}`}>
       <div className="service-card__thumb relative aspect-[310/228] overflow-hidden">
         <Image
-          src={service.image}
-          alt={service.title}
+          src={card.image}
+          alt={card.imageAlt}
           fill
           sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc((100vw - 52px) / 2), 310px"
           className="service-card__img object-cover"
@@ -91,10 +85,10 @@ function ServiceCard({ service, CardTitle }: { service: (typeof services)[0]; Ca
 
       <div className="service-card__content relative z-[1] flex min-h-[72px] items-stretch bg-white">
         <div className="service-card__icon flex w-[68px] shrink-0 items-center justify-center bg-[#011a23] text-white">
-          <service.Icon size={30} aria-hidden="true" />
+          <card.Icon size={30} aria-hidden="true" />
         </div>
         <CardTitle className="service-card__title flex items-center px-4 text-[15px] font-bold uppercase leading-[1.25] text-[#011a23] sm:text-[16px]">
-          {service.title}
+          {card.title}
         </CardTitle>
       </div>
     </Link>

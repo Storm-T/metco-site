@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import CountUp from '@/components/CountUp'
 import { CircleCheck, Cog, TrendingUp } from 'lucide-react'
 
 const strengths = [
@@ -27,8 +28,8 @@ export default function AboutIntro() {
             </div>
 
             <div className="absolute bottom-0 right-0 flex h-[120px] w-[190px] flex-col items-center justify-center bg-[#056c8f] text-white lg:left-[338px] lg:right-auto lg:top-[623px] lg:h-[149px] lg:w-[234px]">
-              <span className="font-gobold text-[56px] leading-[70px] lg:text-[80px] lg:leading-[80px]">+07</span>
-              <span className="text-[13px] font-semibold leading-[30px] lg:text-[16px]">ANNEES D&apos;EXPERIENCE</span>
+              <span className="font-gobold text-[56px] leading-[70px] lg:text-[80px] lg:leading-[80px]"><CountUp end={7} pad={2} prefix="+" duration={1400} /></span>
+              <span className="text-[14px] font-semibold leading-[30px] lg:text-[16px]">ANNEES D&apos;EXPERIENCE</span>
             </div>
           </div>
 

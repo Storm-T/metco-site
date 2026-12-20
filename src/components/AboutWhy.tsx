@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import CountUp from '@/components/CountUp'
 import { Blocks, Calendar, Lightbulb, Monitor, Play, ShieldCheck, Trophy } from 'lucide-react'
 
 const cards = [
@@ -16,9 +17,9 @@ const cards = [
 ]
 
 const stats = [
-  { value: '2023', label: ['Année de', 'création'], Icon: Calendar },
-  { value: '04', label: ['Domaines', "d'expertise"], Icon: Blocks },
-  { value: '100%', label: ['Engagement', 'qualité'], Icon: Trophy },
+  { value: '2023', count: { end: 2023, start: 1990 }, label: ['Année de', 'création'], Icon: Calendar },
+  { value: '04', count: { end: 4, pad: 2 }, label: ['Domaines', "d'expertise"], Icon: Blocks },
+  { value: '100%', count: { end: 100, suffix: '%' }, label: ['Engagement', 'qualité'], Icon: Trophy },
   { value: '∞', label: ['Possibilités', 'de conception'], Icon: Monitor },
 ]
 
@@ -54,7 +55,7 @@ export default function AboutWhy() {
               </span>
               <div className="min-w-0">
                 <h3 className="font-outfit mb-3 text-[16px] font-bold uppercase leading-[20px] text-[#011a23]">{card.title}</h3>
-                <p className="text-[14px] leading-[16px] text-[#595a5c]">{card.text}</p>
+                <p className="text-[15px] leading-[22px] text-[#595a5c]">{card.text}</p>
               </div>
             </div>
           ))}
@@ -87,12 +88,12 @@ export default function AboutWhy() {
         {/* Key figures */}
         <div className="mt-14 grid grid-cols-2 gap-[23px] pb-16 lg:mt-[93px] lg:grid-cols-4 lg:pb-[142px]">
           {stats.map((stat) => (
-            <div key={stat.value} data-reveal="fade-up" data-reveal-delay="300" className="flex flex-col items-center bg-white pb-8 lg:h-[309px] lg:pb-0">
-              <div className="grid h-[88px] w-[104px] place-items-center bg-[#eef2f4] text-[#056c8f] lg:h-[112px] lg:w-[128px]">
+            <div key={stat.value} data-reveal="fade-up" data-reveal-delay="300" className="stat-card lift-card flex flex-col items-center bg-white pb-8 lg:h-[309px] lg:pb-0">
+              <div className="stat-card__icon grid h-[88px] w-[104px] place-items-center bg-[#eef2f4] text-[#056c8f] lg:h-[112px] lg:w-[128px]">
                 <stat.Icon size={48} aria-hidden="true" />
               </div>
               <span className={`font-gobold mt-7 text-[#011a23] lg:mt-[34px] ${stat.value === '∞' ? 'text-[110px] leading-[60px] lg:text-[150px] lg:leading-[80px]' : 'text-[44px] leading-[56px] lg:text-[60px] lg:leading-[80px]'}`}>
-                {stat.value}
+                {stat.count ? <CountUp {...stat.count} /> : <span className="infinity-pulse inline-block">{stat.value}</span>}
               </span>
               <span className="mt-2 text-center text-[16px] font-semibold uppercase leading-[25px] text-[#595a5c] lg:mt-[20px] lg:text-[20px]">
                 {stat.label.map((line) => (

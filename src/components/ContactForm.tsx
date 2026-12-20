@@ -89,7 +89,7 @@ export default function ContactForm() {
         {status === 'sending' ? 'Envoi…' : 'Envoyer'}
       </button>
 
-      <p className="mt-5 text-center text-[13px] leading-5 text-[#595a5c]">
+      <p className="mt-5 text-center text-[14px] leading-6 text-[#595a5c]">
         Vos informations servent uniquement à répondre à votre demande.{' '}
         <Link href="/mentions-legales" className="underline underline-offset-2 hover:text-[#056c8f]">En savoir plus</Link>
       </p>

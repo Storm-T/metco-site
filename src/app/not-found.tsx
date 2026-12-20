@@ -33,7 +33,7 @@ export default function NotFound() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="bg-[#eef2f4] px-5 py-3 text-[12px] font-extrabold uppercase tracking-wide text-[#011a23] transition-colors duration-200 hover:bg-[#d8e8ef] hover:text-[#056c8f]"
+                className="bg-[#eef2f4] px-5 py-3 text-[13px] font-extrabold uppercase tracking-wide text-[#011a23] transition-colors duration-200 hover:bg-[#d8e8ef] hover:text-[#056c8f]"
               >
                 {item.label}
               </Link>

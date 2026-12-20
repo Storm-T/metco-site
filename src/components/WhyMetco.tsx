@@ -31,19 +31,19 @@ export default function WhyMetco() {
               Une expertise technique pensée pour vos exigences
             </h2>
 
-            <p className="mb-7 text-[14px] leading-[1.75] text-[#595a5c] sm:text-[15px]">
+            <p className="mb-7 text-[15px] leading-[1.75] text-[#595a5c] sm:text-[16px]">
               Un projet métallique ne se résume pas à fabriquer une structure. Il faut comprendre les contraintes, maîtriser la réalisation et proposer une solution adaptée à son environnement. Chez METCO, nous plaçons la précision, la robustesse, la sécurité et la durabilité au cœur de notre approche.
             </p>
 
             {/* Stat cards */}
             <div className="mb-8 grid grid-cols-2 gap-4">
               {stats.map((stat) => (
-                <div key={stat.label} className="flex items-center gap-3 bg-[#eef2f4] p-4 sm:gap-4 sm:p-5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#056c8f] sm:h-14 sm:w-14">
+                <div key={stat.label} className="stat-card lift-card flex items-center gap-3 bg-[#eef2f4] p-4 sm:gap-4 sm:p-5">
+                  <div className="stat-card__icon flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#056c8f] sm:h-14 sm:w-14">
                     <stat.Icon size={26} aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[12px] font-bold text-[#011a23] sm:text-[13px]">{stat.label}</p>
+                    <p className="text-[14px] font-bold text-[#011a23] sm:text-[15px]">{stat.label}</p>
                     <p className="text-[22px] font-extrabold leading-tight text-[#056c8f] sm:text-[26px]">
                       <CountUp end={stat.end} prefix="+ " />
                     </p>
@@ -55,7 +55,7 @@ export default function WhyMetco() {
             {/* Strengths */}
             <div className="mb-9 space-y-0">
               {strengths.map((s) => (
-                <div key={s} className="flex items-center gap-3 border-b border-gray-200 py-[14px]">
+                <div key={s} className="strength-row flex items-center gap-3 border-b border-gray-200 py-[14px]">
                   <CircleCheck size={24} aria-hidden="true" className="shrink-0 text-[#056c8f]" />
                   <p className="text-[14px] font-bold uppercase text-[#011a23] sm:text-[15px]">{s}</p>
                 </div>
@@ -100,8 +100,8 @@ export default function WhyMetco() {
                 side by side, each reading bottom-to-top. */}
             <div className="absolute bottom-[12%] left-0 flex h-[32%] w-[35%] items-center justify-center overflow-hidden bg-[#056c8f]">
               <div className="flex -rotate-90 flex-col items-center gap-1 whitespace-nowrap text-white">
-                <span className="font-gobold text-[clamp(2.25rem,6.4vw,4.5rem)] leading-none">+07</span>
-                <span className="text-[10px] font-semibold uppercase tracking-wide sm:text-[12px]">
+                <span className="font-gobold text-[clamp(2.25rem,6.4vw,4.5rem)] leading-none"><CountUp end={7} pad={2} prefix="+" duration={1400} /></span>
+                <span className="text-[12px] font-semibold uppercase tracking-wide sm:text-[13px]">
                   Années d&apos;experience
                 </span>
               </div>

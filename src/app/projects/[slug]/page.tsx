@@ -38,14 +38,14 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
   return (
     <SitePageShell activePage="projects">
       <JsonLd data={breadcrumbJsonLd([{ name: 'Réalisations', path: '/projects' }, { name: project.title, path: `/projects/${project.slug}` }])} />
-      <PageBanner title={project.title} breadcrumb={`Projets / ${project.title}`} />
+      <PageBanner title={project.title} breadcrumb={project.title} parent={{ label: 'Réalisations', href: '/projects' }} />
       <section className="px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto grid max-w-[1024px] grid-cols-1 gap-9 lg:grid-cols-[minmax(0,1fr)_285px] lg:gap-12">
           <article>
             <div className="relative aspect-[1.55] overflow-hidden bg-[#eef2f4]">
-              <Image src={project.image} alt={project.title} fill priority sizes="(max-width: 1024px) 100vw, 700px" className="object-cover" />
+              <Image src={project.image} alt={project.title} fill priority sizes="(max-width: 1024px) 100vw, 700px" className="zoom-media object-cover" />
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-slate-200 pb-5 text-[11px] font-bold uppercase tracking-wide text-[#66747a]">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-slate-200 pb-5 text-[12px] font-bold uppercase tracking-wide text-[#66747a]">
               <span>Réalisation METCO</span><span className="text-[#056c8f]">{project.category}</span><span>Douala, Cameroun</span>
             </div>
             <h2 className="font-gobold mt-7 text-[30px] uppercase leading-tight text-[#011a23] md:text-[38px]">{project.title}</h2>
@@ -66,12 +66,12 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
               </>
             )}
             <div className="mt-8 grid grid-cols-2 gap-3">
-              {['/assets/rectangle58.jpg', '/assets/rectangle61.jpg'].map((image) => <div key={image} className="relative aspect-[1.35] overflow-hidden"><Image src={image} alt="Détail de réalisation métallique" fill sizes="(max-width: 640px) 50vw, 340px" className="object-cover" /></div>)}
+              {['/assets/rectangle58.jpg', '/assets/rectangle61.jpg'].map((image) => <div key={image} className="relative aspect-[1.35] overflow-hidden"><Image src={image} alt="Détail de réalisation métallique" fill sizes="(max-width: 640px) 50vw, 340px" className="zoom-media object-cover" /></div>)}
             </div>
           </article>
           <aside className="h-fit bg-[#eef2f4] p-6 lg:sticky lg:top-[130px]">
             <h2 className="font-gobold text-[21px] uppercase text-[#011a23]">Détails du projet</h2>
-            <dl className="mt-5 divide-y divide-slate-300 text-[13px]">
+            <dl className="mt-5 divide-y divide-slate-300 text-[14px]">
               <div className="flex justify-between gap-3 py-3"><dt className="font-bold text-[#011a23]">Service</dt><dd className="text-right text-[#595a5c]">{project.category}</dd></div>
               <div className="flex justify-between gap-3 py-3"><dt className="font-bold text-[#011a23]">Type de structure</dt><dd className="text-right text-[#595a5c]">{isPergola ? 'Pergola métallique' : 'Structure métallique'}</dd></div>
               <div className="flex justify-between gap-3 py-3"><dt className="font-bold text-[#011a23]">Client</dt><dd className="text-right text-[#595a5c]">{isPergola ? 'Particulier' : 'Professionnel'}</dd></div>
@@ -83,8 +83,8 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
       </section>
       <section className="bg-white px-5 py-12 md:min-h-[268px] md:px-8 md:py-14">
         <div className="mx-auto grid max-w-[1024px] grid-cols-1 items-center gap-6 md:grid-cols-3">
-          <div className="md:col-span-1"><p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#056c8f]">Notre engagement</p><h2 className="font-gobold mt-3 text-[25px] uppercase leading-tight text-[#011a23]">Un ouvrage pensé pour durer</h2></div>
-          {['Étude adaptée au site', 'Exécution précise et rigoureuse'].map((item) => <div key={item} className="flex items-center gap-4 border-l-2 border-[#056c8f] pl-5"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#eef2f4] text-[#056c8f]" aria-hidden="true">✓</span><p className="text-[12px] font-extrabold uppercase text-[#011a23]">{item}</p></div>)}
+          <div className="md:col-span-1"><p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#056c8f]">Notre engagement</p><h2 className="font-gobold mt-3 text-[25px] uppercase leading-tight text-[#011a23]">Un ouvrage pensé pour durer</h2></div>
+          {['Étude adaptée au site', 'Exécution précise et rigoureuse'].map((item) => <div key={item} className="flex items-center gap-4 border-l-2 border-[#056c8f] pl-5"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#eef2f4] text-[#056c8f]" aria-hidden="true">✓</span><p className="text-[13px] font-extrabold uppercase text-[#011a23]">{item}</p></div>)}
         </div>
       </section>
       <section className="bg-[#eef2f4] px-5 py-14 md:px-8 md:py-16"><div className="mx-auto max-w-[1024px]"><h2 className="font-gobold mb-8 text-[28px] uppercase text-[#011a23]">Autres réalisations</h2><ProjectGrid compact /></div></section>

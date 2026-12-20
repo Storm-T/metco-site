@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { Minus, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { faqs } from '@/lib/site-content'
+import CountUp from '@/components/CountUp'
 
 
 export default function FAQ() {
@@ -27,7 +28,7 @@ export default function FAQ() {
             <div className="absolute bottom-[-16px] left-0 flex items-end sm:bottom-[-23px]">
               <Image src="/assets/faq-corner.svg" alt="" width={34.5} height={23.5} className="h-4 w-[25px] sm:h-[23.5px] sm:w-[34.5px]" />
               <div className="bg-[#056c8f] px-[14px] pb-[10px] pt-[15px] text-white">
-                <p className="font-gobold text-[44px] leading-[44px] sm:text-[60px] sm:leading-[60px]">+120</p>
+                <p className="font-gobold text-[44px] leading-[44px] sm:text-[60px] sm:leading-[60px]"><CountUp end={120} prefix="+" /></p>
                 <p className="text-[14px] font-semibold leading-[24px] sm:text-[16px] sm:leading-[30px]">Utilisateurs satisfaits</p>
               </div>
             </div>
@@ -42,7 +43,7 @@ export default function FAQ() {
 
             <div className="space-y-[21px]">
               {faqs.map((faq, index) => (
-                <div key={index} className="bg-[#eef2f4]">
+                <div key={index} className="faq-item bg-[#eef2f4]">
                   <button
                     aria-expanded={openIndex === index}
                     className="flex w-full items-center justify-between gap-3 px-[21px] py-[13px] text-left"
