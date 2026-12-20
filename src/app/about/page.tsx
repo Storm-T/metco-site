@@ -2,7 +2,6 @@ import AboutIntro from '@/components/AboutIntro'
 import AboutWhy from '@/components/AboutWhy'
 import JsonLd, { breadcrumbJsonLd } from '@/components/JsonLd'
 import PageBanner from '@/components/PageBanner'
-import PartnersBar from '@/components/PartnersBar'
 import SitePageShell from '@/components/SitePageShell'
 import Testimonials from '@/components/Testimonials'
 import RevealSection from '@/components/RevealSection'
@@ -23,7 +22,7 @@ export default function AboutPage() {
       <RevealSection><AboutIntro /></RevealSection>
       <RevealSection><AboutWhy /></RevealSection>
       <RevealSection><Testimonials /></RevealSection>
-      <RevealSection><PartnersBar title="Ils nous font confiance" /></RevealSection>
+      {/* Bande partenaires masquée en attendant les vrais logos (voir PartnersBar). */}
     </SitePageShell>
   )
 }

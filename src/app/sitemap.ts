@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   const projectPages: MetadataRoute.Sitemap = projects.map((project) => ({
-    url: `${siteUrl}/projects/${'detailSlug' in project ? project.detailSlug : project.slug}`,
+    url: `${siteUrl}/projects/${project.slug}`,
     lastModified: now,
     changeFrequency: 'yearly',
     priority: 0.6,

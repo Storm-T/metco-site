@@ -12,7 +12,7 @@ export default function ProjectGrid({ compact = false }: { compact?: boolean }) 
         {projects.map((project) => (
           <Link
             key={project.slug}
-            href={`/projects/${'detailSlug' in project ? project.detailSlug : project.slug}`}
+            href={`/projects/${project.slug}`}
             data-reveal="fade-up"
             data-reveal-delay="200"
             data-reveal-duration="1500"

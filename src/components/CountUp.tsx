@@ -20,8 +20,8 @@ export default function CountUp({
     const node = spanRef.current
     if (!node) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setCount(end)
-      return
+      const frame = requestAnimationFrame(() => setCount(end))
+      return () => cancelAnimationFrame(frame)
     }
     const observer = new IntersectionObserver(
       ([entry]) => {

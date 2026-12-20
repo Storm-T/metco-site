@@ -15,15 +15,10 @@ export default function RevealSection({
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setVisible(true)
-      return
-    }
-
     const node = element.current
-    if (!node || !('IntersectionObserver' in window)) {
-      setVisible(true)
-      return
+    if (!node || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const frame = requestAnimationFrame(() => setVisible(true))
+      return () => cancelAnimationFrame(frame)
     }
 
     const observer = new IntersectionObserver(([entry]) => {

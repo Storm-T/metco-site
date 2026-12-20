@@ -1,16 +1,11 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { Mail, MapPin, Phone, type LucideIcon } from 'lucide-react'
 import ContactForm from '@/components/ContactForm'
 import PageBanner from '@/components/PageBanner'
 import Reveal from '@/components/Reveal'
 import SitePageShell from '@/components/SitePageShell'
+import { socialLinks } from '@/lib/socials'
 
-const socialLinks = [
-  { label: 'Facebook', icon: '/assets/vector.svg' },
-  { label: 'Instagram', icon: '/assets/group.svg' },
-  { label: 'TikTok', icon: '/assets/vector1.svg' },
-]
 
 type ContactMethod = {
   label: string
@@ -76,14 +71,16 @@ export default function ContactPageLayout() {
 
           <div className="contact-card__socials flex h-[62px] w-full items-center gap-[18px] bg-[#056c8f] px-[23px] sm:col-start-2 sm:row-start-1 sm:w-[193px]">
             {socialLinks.map((social) => (
-              <Link
+              <a
                 key={social.label}
-                href="#"
-                aria-label={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.label} (nouvel onglet)`}
                 className="footer-icon-wrap grid size-[37px] shrink-0 place-items-center rounded-full"
               >
                 <Image src={social.icon} alt="" width={20} height={20} />
-              </Link>
+              </a>
             ))}
           </div>
 

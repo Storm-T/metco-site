@@ -6,6 +6,7 @@ import './motion.css'
 import './marquee.css'
 import CustomCursor from '@/components/CustomCursor'
 import { defaultOgImage, organisation, siteName, siteUrl } from '@/lib/seo'
+import { socialLinks } from '@/lib/socials'
 
 const outfit = Outfit({ 
   subsets: ['latin'],
@@ -80,6 +81,7 @@ const organisationJsonLd = {
   },
   openingHours: organisation.openingHours,
   areaServed: { '@type': 'Country', name: 'Cameroun' },
+  sameAs: socialLinks.map((social) => social.href),
 }
 
 export default function RootLayout({
