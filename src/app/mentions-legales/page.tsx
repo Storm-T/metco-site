@@ -16,13 +16,13 @@ export const metadata: Metadata = {
 
 /**
  * TODO avant la mise en ligne : remplacer chaque valeur entre crochets
- * (forme juridique, capital, RCCM, NIU, directeur de publication, hébergeur).
+ * (forme juridique, capital, directeur de publication, hébergeur).
  */
 const legal = {
   company: 'METCO — Métallic Constructions',
   legalForm: '[Forme juridique et capital social à compléter]',
-  rccm: '[N° RCCM à compléter]',
-  niu: '[N° contribuable (NIU) à compléter]',
+  rccm: 'CM-DLA-03-2026-B13-00015',
+  niu: 'M012618352579F',
   publisher: '[Nom du directeur de la publication à compléter]',
   host: '[Nom, adresse et site web de l’hébergeur à compléter]',
 }
@@ -42,7 +42,8 @@ export default function LegalPage() {
             {legal.legalForm}<br />
             RCCM : {legal.rccm} · NIU : {legal.niu}<br />
             Siège : {organisation.street}, {organisation.city}, Cameroun<br />
-            Téléphone : <a className="text-[#056c8f] underline underline-offset-2" href="tel:+237698158692">+237 698 158 692</a><br />
+            Téléphone : <a className="text-[#056c8f] underline underline-offset-2" href="tel:+237698158692">+237 698 158 692</a>
+            {' / '}<a className="text-[#056c8f] underline underline-offset-2" href="tel:+237676634160">+237 676 634 160</a><br />
             Email : <a className="text-[#056c8f] underline underline-offset-2" href={`mailto:${organisation.email}`}>{organisation.email}</a>
           </p>
           <p className={p}>Directeur de la publication : {legal.publisher}</p>
