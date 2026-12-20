@@ -14,16 +14,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-/**
- * TODO avant la mise en ligne : remplacer chaque valeur entre crochets
- * (directeur de publication).
- */
 const legal = {
   company: 'METCO SARL — Métallic Constructions',
   legalForm: 'Société à responsabilité limitée (SARL)',
   rccm: 'CM-DLA-03-2026-B13-00015',
   niu: 'M012618352579F',
-  publisher: '[Nom du directeur de la publication à compléter]',
+  publisher: 'MASSODA MA TJEGA DON BIENVENU, gérant',
   host: 'Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com',
 }
 
