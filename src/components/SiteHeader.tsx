@@ -112,7 +112,7 @@ export default function SiteHeader({ activePage }: { activePage: PageKey }) {
       <header className="relative z-40 w-full">
         {/* Top bar */}
         <div className="bg-[#011a23] text-white">
-          <div className="mx-auto flex min-h-[42px] max-w-[1280px] items-center justify-between gap-4 px-5 text-[11px] sm:min-h-[62px] md:px-16 md:text-[12px]">
+          <div className="mx-auto flex min-h-[42px] max-w-[1280px] items-center justify-between gap-4 px-5 text-[12px] sm:min-h-[62px] md:px-16 md:text-[13px]">
             <div className="flex items-center gap-4 md:gap-7">
               <a className="flex items-center gap-2 transition-colors hover:text-[#34a5c7]" href="mailto:contact@metco237.com">
                 <Mail size={14} aria-hidden="true" /> contact@metco237.com
@@ -216,7 +216,7 @@ export default function SiteHeader({ activePage }: { activePage: PageKey }) {
                             <li key={service.href}>
                               <Link
                                 href={service.href}
-                                className="block text-[13px] font-semibold uppercase leading-[1.3] text-[#595a5c] transition-colors hover:text-[#056c8f]"
+                                className="block text-[14px] font-semibold uppercase leading-[1.3] text-[#595a5c] transition-colors hover:text-[#056c8f]"
                                 onClick={() => setMobileOpen(false)}
                               >
                                 {service.label}

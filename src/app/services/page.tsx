@@ -9,11 +9,11 @@ import { services } from '@/lib/site-content'
 export const metadata = pageMetadata({
   title: 'Nos services de construction métallique',
   description:
-    'Pergolas sur mesure, portails motorisés, charpentes et structures métalliques, couverture et bardage, tuyauterie industrielle et main-d’œuvre qualifiée à Douala.',
+    'Chaudronnerie, charpentes et structures métalliques, tuyauterie industrielle, couverture et bardage, main-d’œuvre qualifiée, métallerie, pergolas sur mesure et portails motorisés à Douala.',
   path: '/services',
 })
 
-/** Lists the six services so Google can surface them individually. */
+/** Lists every service so Google can surface them individually. */
 const servicesJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',

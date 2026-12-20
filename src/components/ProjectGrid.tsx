@@ -23,7 +23,7 @@ export default function ProjectGrid({ compact = false }: { compact?: boolean }) 
               alt={project.title}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 310px"
-              className="object-cover"
+              className="zoom-media object-cover"
             />
 
             {/* Veil drawn down over the image */}

@@ -105,7 +105,7 @@ export default function ContactPageLayout() {
                     <method.Icon size={24} />
                   </span>
                   <div className="min-w-0">
-                    <span className="block text-[13px] font-medium leading-[20px] text-[#eef2f4]/40 lg:text-[16px] lg:leading-[30px]">
+                    <span className="block text-[14px] font-medium leading-[20px] text-[#eef2f4]/70 lg:text-[16px] lg:leading-[30px]">
                       {method.label}
                     </span>
                     {value}

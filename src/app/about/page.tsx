@@ -4,6 +4,7 @@ import JsonLd, { breadcrumbJsonLd } from '@/components/JsonLd'
 import PageBanner from '@/components/PageBanner'
 import SitePageShell from '@/components/SitePageShell'
 import Testimonials from '@/components/Testimonials'
+import Reveal from '@/components/Reveal'
 import RevealSection from '@/components/RevealSection'
 import { pageMetadata } from '@/lib/seo'
 
@@ -18,6 +19,8 @@ export default function AboutPage() {
   return (
     <SitePageShell activePage="about">
       <JsonLd data={breadcrumbJsonLd([{ name: 'À propos', path: '/about' }])} />
+      {/* Plays the [data-reveal] entrances and fills the experience bar */}
+      <Reveal />
       <PageBanner title="Notre histoire, notre vision, notre savoir-faire" breadcrumb="À propos" />
       <RevealSection><AboutIntro /></RevealSection>
       <RevealSection><AboutWhy /></RevealSection>

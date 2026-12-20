@@ -155,7 +155,7 @@ export default function Testimonials() {
                       <span className="block truncate text-[14px] font-extrabold uppercase leading-[25px] text-white lg:text-[16px]">
                         {item.name}
                       </span>
-                      <span className="block truncate text-[13px] font-semibold leading-[30px] text-[#eef2f4]/40 lg:text-[16px]">
+                      <span className="block truncate text-[14px] font-semibold leading-[30px] text-[#eef2f4]/70 lg:text-[16px]">
                         {item.role}
                       </span>
                     </span>

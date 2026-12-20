@@ -67,7 +67,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     <SitePageShell activePage="blog">
       <JsonLd data={breadcrumbJsonLd([{ name: 'Blog', path: '/blog' }, { name: article.title, path: `/blog/${article.slug}` }])} />
       <JsonLd data={articleJsonLd} />
-      <PageBanner title={article.title} breadcrumb={`Blog / ${article.title}`} />
+      <PageBanner title={article.title} breadcrumb={article.title} parent={{ label: 'Blog', href: '/blog' }} />
       <section className="px-5 pb-0 pt-14 md:px-8 md:pb-0 md:pt-[121px]">
         <div className="mx-auto grid max-w-[1024px] grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_270px]">
           <article>
@@ -75,10 +75,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <Image src={article.image} alt={article.title} fill priority sizes="(max-width: 1024px) 100vw, 730px" className="object-cover" />
               <time dateTime={published} className="absolute bottom-0 left-0 flex">
                 <span className="grid size-12 place-items-center bg-[#056c8f] text-[22px] font-bold text-white">{article.date}</span>
-                <span className="flex h-12 w-[54px] flex-col items-center justify-center bg-[#011a23] text-[10px] font-bold leading-tight text-white"><span>{article.month}</span><span>{article.year}</span></span>
+                <span className="flex h-12 w-[54px] flex-col items-center justify-center bg-[#011a23] text-[11px] font-bold leading-tight text-white"><span>{article.month}</span><span>{article.year}</span></span>
               </time>
             </div>
-            <div className="mt-6 flex flex-wrap gap-5 border-b border-slate-200 pb-4 text-[11px] font-extrabold uppercase tracking-wide text-[#66747a]"><span>Par METCO</span><span className="text-[#056c8f]">{article.category}</span><span>Actualités & conseils</span></div>
+            <div className="mt-6 flex flex-wrap gap-5 border-b border-slate-200 pb-4 text-[12px] font-extrabold uppercase tracking-wide text-[#66747a]"><span>Par METCO</span><span className="text-[#056c8f]">{article.category}</span><span>Actualités & conseils</span></div>
             <h2 className="font-gobold mt-6 text-[29px] uppercase leading-tight text-[#011a23] md:text-[36px]">{article.title}</h2>
             <p className="mt-5 text-[15px] leading-7 text-[#595a5c]">{body.intro}</p>
             {body.sections.map((section) => (
@@ -99,12 +99,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 {articles.filter((item) => item.slug !== article.slug).map((item) => (
                   <Link key={item.slug} href={`/blog/${item.slug}`} className="group flex gap-3 border-b border-slate-300 pb-4 last:border-0 last:pb-0">
                     <span className="relative block size-[72px] shrink-0 overflow-hidden"><Image src={item.image} alt="" fill sizes="72px" className="object-cover transition-transform duration-500 group-hover:scale-105" /></span>
-                    <span className="text-[12px] font-bold uppercase leading-[1.35] text-[#011a23] transition-colors group-hover:text-[#056c8f]">{item.title}</span>
+                    <span className="text-[13px] font-bold uppercase leading-[1.35] text-[#011a23] transition-colors group-hover:text-[#056c8f]">{item.title}</span>
                   </Link>
                 ))}
               </div>
             </div>
-            <div className="bg-[#011a23] p-6 text-white"><p className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#54bad5]">À votre écoute</p><p className="font-gobold mt-3 text-[24px] uppercase leading-tight">Besoin d’un accompagnement technique ?</p><Link href="/contact" className="metco-btn mt-5 inline-flex items-center justify-center bg-[#056c8f] font-bold text-white">Nous contacter</Link></div>
+            <div className="bg-[#011a23] p-6 text-white"><p className="text-[12px] font-extrabold uppercase tracking-[0.15em] text-[#54bad5]">À votre écoute</p><p className="font-gobold mt-3 text-[24px] uppercase leading-tight">Besoin d’un accompagnement technique ?</p><Link href="/contact" className="metco-btn mt-5 inline-flex items-center justify-center bg-[#056c8f] font-bold text-white">Nous contacter</Link></div>
           </aside>
         </div>
       </section>
