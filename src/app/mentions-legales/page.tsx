@@ -24,7 +24,7 @@ const legal = {
   rccm: 'CM-DLA-03-2026-B13-00015',
   niu: 'M012618352579F',
   publisher: '[Nom du directeur de la publication à compléter]',
-  host: 'LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris, France — www.lws.fr',
+  host: 'Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com',
 }
 
 const h2 = 'font-gobold mt-12 text-[24px] uppercase leading-tight text-[#011a23] first:mt-0'

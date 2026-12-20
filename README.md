@@ -26,6 +26,10 @@ Variables d'environnement : `RESEND_API_KEY` et `RESEND_FROM_EMAIL` (adresse d'u
 
 ## Déploiement
 
-Chaque push sur `main` lance `.github/workflows/deploy.yml` : build en mode `standalone`, puis envoi par FTP
-vers l'hébergement cPanel. Secrets GitHub nécessaires : `SITE_URL`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`,
-`FTP_HOST`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_REMOTE_DIR`.
+Le site est hébergé sur [Vercel](https://vercel.com), relié au dépôt GitHub : chaque push sur `main` met le site
+en ligne, et chaque pull request reçoit une adresse de prévisualisation.
+Variables d'environnement à définir dans Vercel (Settings → Environment Variables) :
+`NEXT_PUBLIC_SITE_URL` (https://metco237.com), `RESEND_API_KEY`, `RESEND_FROM_EMAIL`.
+
+Le domaine metco237.com reste chez LWS, ainsi que les boîtes mail : seuls les enregistrements DNS du site
+(`@` et `www`) pointent vers Vercel. Les enregistrements MX, SPF, DKIM et `mail` ne doivent pas être modifiés.

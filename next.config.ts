@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
   expireTime: 0,
   experimental: {
     agentUpgrade: 'security',
